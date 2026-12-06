@@ -11,11 +11,11 @@
 
 Every season farmers ask the same question: *"What's wrong with my crop, and who can tell me?"*
 
-**Chops** (চপস) is a pocket agronomist. A farmer takes a photo of a diseased leaf or dry soil, and the app follows a clear workflow: it checks photo quality, crop type, and local weather, matches official agricultural guidance, and gives simple, step-by-step advice in Bangla.
+**Chops** (চপস) is a pocket agronomist. A farmer takes a photo of a diseased leaf or dry soil, and the app walks through a transparent workflow, checking photo quality, crop and local weather, and matching against official agriculture guidance, before giving simple, step-by-step advice in Bangla.
 
 Safety and honesty come first:
 
-- ⚠️ **No invented chemicals.** Chops never makes up pesticide or medicine names or doses. For the right treatment, it directs farmers to an agriculture officer.
+- ⚠️ **No invented chemicals.** Chops never makes up pesticide or medicine names or doses. For the right treatment it directs farmers to an agriculture officer.
 - 📉 **Confidence threshold (70%).** If the AI is under 70% confident, it says so, asks for a clearer photo, or suggests showing the problem to an officer instead of guessing.
 - 🏛️ **Official sources only.** Advice and alerts are matched against government and verified agriculture guidance (e.g. BARI / BRRI), not speculation.
 
@@ -52,11 +52,22 @@ Intro → Home → Scan → AI workflow → Result → Ask Chops / Officer
 
 ## 🛠️ Tech Stack
 
-<!-- TODO: Update with the actual stack used in this repo -->
-
-- **Frontend:** _e.g. HTML / CSS / JavaScript (or React, Next.js, etc.)_
-- **Hosting:** [Vercel](https://vercel.com/)
+- **Frontend:** Static HTML pages (single-file simulator, no build step)
+- **Hosting:** [Vercel](https://vercel.com/) (configured via `vercel.json`)
 - **Design:** Mobile-first, simulated at **390 × 820** viewport
+
+## 🔌 External APIs & AI Tools
+
+<!-- TODO: List every external API / AI tool actually used in this project -->
+
+| Tool / API | Used for |
+| --- | --- |
+| _e.g. Claude / Gemini / OpenAI_ | Crop and soil image analysis |
+| _e.g. OpenWeatherMap_ | Weather and 7-day forecast |
+| _e.g. Web Speech API / Google TTS_ | Bangla voice playback |
+| _e.g. Vercel_ | Hosting |
+
+> AI-assisted development tools (if any, e.g. Claude, ChatGPT, Copilot) used while building this project should be listed here too.
 
 ## 🚀 Getting Started
 
@@ -65,25 +76,28 @@ Intro → Home → Scan → AI workflow → Result → Ask Chops / Officer
 git clone https://github.com/Abrarafick/CHOPS.git
 cd CHOPS
 
-# Install dependencies (if the project uses npm)
-npm install
+# No install or build step needed. Open the simulator directly:
+# open Chops-Full-Working-App-Simulator.html in your browser
 
-# Start the dev server
-npm run dev
+# Or serve it locally
+npx serve .
 ```
 
-<!-- TODO: Adjust the commands above to match the repo's actual setup -->
-
-Then open the local URL shown in your terminal, or simply visit the [live demo](https://bracc.vercel.app/).
+Or simply visit the [live demo](https://bracc.vercel.app/).
 
 ## 📁 Project Structure
 
-<!-- TODO: Replace with the real folder structure -->
-
 ```
 CHOPS/
-├── assets/        # Images (intro, header-field, header-soil, etc.)
-├── ...
+├── assets/                                # Images (intro, header-field, header-soil, etc.)
+├── video-project/                         # Pitch video project files
+├── Chops-Full-Working-App-Simulator.html  # Working app demo (mobile simulator)
+├── CHOPS-Pitch-Deck.html                  # Pitch deck
+├── CHOPS-Pitch-Video.mp4                  # Pitch video
+├── CHOPS-Subtitles.srt                    # Video subtitles
+├── CHOPS-Voiceover-Script.md              # Video voiceover script
+├── vercel.json                            # Vercel deployment config
+├── LICENSE                                # MIT License
 └── README.md
 ```
 
