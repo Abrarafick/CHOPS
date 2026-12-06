@@ -11,11 +11,11 @@
 
 Every season farmers ask the same question: *"What's wrong with my crop, and who can tell me?"*
 
-**Chops** (চপস) is a pocket agronomist. A farmer takes a photo of a diseased leaf or dry soil, and the app walks through a transparent workflow, checking photo quality, crop and local weather, and matching against official agriculture guidance, before giving simple, step-by-step advice in Bangla.
+**Chops** (চপস) is a pocket agronomist. A farmer takes a photo of a diseased leaf or dry soil, and the app follows a clear workflow: it checks photo quality, crop type, and local weather, matches official agricultural guidance, and gives simple, step-by-step advice in Bangla.
 
 Safety and honesty come first:
 
-- ⚠️ **No invented chemicals.** Chops never makes up pesticide or medicine names or doses. For the right treatment it directs farmers to an agriculture officer.
+- ⚠️ **No invented chemicals.** Chops never makes up pesticide or medicine names or doses. For the right treatment, it directs farmers to an agriculture officer.
 - 📉 **Confidence threshold (70%).** If the AI is under 70% confident, it says so, asks for a clearer photo, or suggests showing the problem to an officer instead of guessing.
 - 🏛️ **Official sources only.** Advice and alerts are matched against government and verified agriculture guidance (e.g. BARI / BRRI), not speculation.
 
@@ -114,7 +114,9 @@ For urgent crop problems in Bangladesh, call the national agriculture helpline: 
 
 ## 📄 License
 
-<!-- TODO: Add a license, e.g. MIT -->
+This project is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Saharia Hassan Safin
 
 ---
 
