@@ -1,0 +1,6 @@
+video-project/tmp_tts/
+video-project/audio_master.wav
+video-project/ffmpeg.log
+*.tmp
+.DS_Store
+Thumbs.db

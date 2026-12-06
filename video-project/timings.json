@@ -1,0 +1,165 @@
+{
+  "total_duration": 199.234,
+  "sample_rate": 44100,
+  "scenes": [
+    {
+      "id": "scene1",
+      "title": "Opening",
+      "start": 0.0,
+      "end": 17.302,
+      "duration": 17.302
+    },
+    {
+      "id": "scene2",
+      "title": "The Problem",
+      "start": 17.302,
+      "end": 48.528,
+      "duration": 31.226
+    },
+    {
+      "id": "scene3",
+      "title": "UN SDG Alignment",
+      "start": 48.528,
+      "end": 88.898,
+      "duration": 40.37
+    },
+    {
+      "id": "scene4",
+      "title": "Our Solution",
+      "start": 88.898,
+      "end": 133.898,
+      "duration": 45.0
+    },
+    {
+      "id": "scene5",
+      "title": "Business Model",
+      "start": 133.898,
+      "end": 174.234,
+      "duration": 40.336
+    },
+    {
+      "id": "scene6",
+      "title": "Closing",
+      "start": 174.234,
+      "end": 199.234,
+      "duration": 25.0
+    }
+  ],
+  "subtitles": [
+    {
+      "start": 0.45,
+      "end": 6.906009070294785,
+      "text": "Agriculture feeds our nation, yet millions of smallholder farmers still make critical crop decisions alone."
+    },
+    {
+      "start": 7.256009070294785,
+      "end": 16.352018140589568,
+      "text": "Meet CHOPS, a Bangla AI-powered smart agriculture assistant built to put timely, trustworthy farming guidance right in every farmer's pocket."
+    },
+    {
+      "start": 17.75201814058957,
+      "end": 21.448027210884355,
+      "text": "Every season, farmers face the same urgent challenge."
+    },
+    {
+      "start": 21.798027210884356,
+      "end": 30.246031746031747,
+      "text": "When crops fall sick, reaching an agricultural expert takes days, and without proper guidance, identifying diseases early is hard."
+    },
+    {
+      "start": 30.59603174603175,
+      "end": 41.252040816326534,
+      "text": "Delayed action damages harvests. Out of fear of losing their yield, many farmers apply unnecessary or incorrect chemicals, raising costs and harming soil and health."
+    },
+    {
+      "start": 41.602040816326536,
+      "end": 47.57804988662132,
+      "text": "On top of that, unpredictable weather makes every spray and irrigation decision even riskier."
+    },
+    {
+      "start": 48.97804988662133,
+      "end": 54.93006802721089,
+      "text": "CHOPS is designed in direct alignment with three United Nations Sustainable Development Goal targets."
+    },
+    {
+      "start": 55.280068027210895,
+      "end": 66.51208616780046,
+      "text": "First, SDG 2, Target 2.4: supporting sustainable food production systems and resilient agricultural practices through AI disease checks and weather advice."
+    },
+    {
+      "start": 66.86208616780046,
+      "end": 76.00609977324264,
+      "text": "Second, SDG 12, Target 12.4: promoting sound chemical management by helping farmers avoid unnecessary pesticide use."
+    },
+    {
+      "start": 76.35609977324263,
+      "end": 87.9481179138322,
+      "text": "And third, SDG 13, Target 13.1: strengthening resilience to extreme weather. These are our aligned targets, with Target 2.4 as our strongest focus."
+    },
+    {
+      "start": 89.3481179138322,
+      "end": 98.97213151927437,
+      "text": "Here is how CHOPS works in practice. A farmer opens the simple Bangla interface and captures or uploads a photo of a diseased leaf or an entire plant."
+    },
+    {
+      "start": 99.32213151927436,
+      "end": 106.40213151927436,
+      "text": "Our AI workflow checks image clarity, analyzes the crop symptoms, and identifies the possible disease."
+    },
+    {
+      "start": 106.75213151927436,
+      "end": 114.88814058956915,
+      "text": "Instead of inventing chemical doses, CHOPS displays clear disease information, localized treatment steps, and Bangla voice guidance."
+    },
+    {
+      "start": 115.23814058956914,
+      "end": 122.46215419501132,
+      "text": "It also includes a 70 percent confidence safety gate that connects uncertain cases to a local agriculture officer."
+    },
+    {
+      "start": 122.81215419501132,
+      "end": 130.25215419501131,
+      "text": "Alongside scanning, our weather advisory helps farmers prepare for rain, storms, and blight-friendly conditions."
+    },
+    {
+      "start": 134.34811791383217,
+      "end": 141.71612244897955,
+      "text": "To keep CHOPS sustainable while remaining affordable for small-scale farmers, we propose four complementary revenue streams."
+    },
+    {
+      "start": 142.06612244897954,
+      "end": 150.89814058956912,
+      "text": "First, a Freemium model, keeping basic disease detection and weather alerts free for farmers while offering advanced features through a premium tier."
+    },
+    {
+      "start": 151.24814058956912,
+      "end": 157.7521541950113,
+      "text": "Second, B2B partnerships with agricultural organizations, NGOs, and cooperatives."
+    },
+    {
+      "start": 158.10215419501128,
+      "end": 163.59816326530606,
+      "text": "Third, institutional services for agricultural research and development programs."
+    },
+    {
+      "start": 163.94816326530605,
+      "end": 173.28417233560083,
+      "text": "And fourth, premium agricultural insights providing deeper crop health reports, ensuring smallholder farmers never face a paywall for essential protection."
+    },
+    {
+      "start": 174.6841723356008,
+      "end": 184.3801814058956,
+      "text": "By combining accessible Bangla design, voice guidance, and responsible AI guardrails, CHOPS turns every smartphone into a trusted farming companion."
+    },
+    {
+      "start": 184.7301814058956,
+      "end": 192.67419501133776,
+      "text": "With CHOPS, we are bringing smarter agriculture closer to every farmer. Because healthier crops today mean a more sustainable tomorrow."
+    },
+    {
+      "start": 193.02419501133775,
+      "end": 196.57621315192733,
+      "text": "CHOPS. Smarter Farming, Healthier Future."
+    }
+  ]
+}

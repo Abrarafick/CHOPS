@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chops – কৃষকের সহজ সাথী</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#146C43;--gd:#0B3F26;--gl:#E8F3ED;--mint:#7CF0AE;--r:#C81E2B;--y:#D98B07;--b:#1E5AA8;--ink:#102218;--mu:#44584D;--soft:#F6F8F7;--line:#DCE4DF;--rad:14px;--rad-sm:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;padding:26px 18px;display:flex;gap:32px;justify-content:center;align-items:flex-start;font-family:"Noto Sans Bengali","Plus Jakarta Sans",system-ui,-apple-system,sans-serif;font-size:15.5px;font-weight:400;color:var(--ink);background:#EBF0EC;-webkit-font-smoothing:antialiased}
+.bn{font-family:"Noto Sans Bengali",system-ui,sans-serif}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2.5px solid var(--g);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i-sm{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== EDITOR ===== */
+.editor{width:268px;position:sticky;top:26px;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 20px rgba(16,34,24,.06)}
+.ebrand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--gd);letter-spacing:-.02em}
+.ebrand svg{width:30px;height:30px}
+.editor>small{display:block;color:var(--mu);font-size:12px;margin:2px 0 14px}
+.lbl{font-size:10.5px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.plist{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.plist button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid transparent;border-radius:9px;background:transparent;font-size:13px;font-weight:500;color:var(--ink);text-align:left;cursor:pointer;transition:.15s}
+.plist button:hover{background:var(--gl)}
+.plist button.cur{color:#fff;background:var(--g)}
+.plist .n{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;background:var(--soft);color:var(--gd);font-weight:700;font-size:11px;font-variant-numeric:tabular-nums}
+.plist .cur .n{background:rgba(255,255,255,.2);color:#fff}
+.replay{width:100%;padding:10px 12px;border:0;border-radius:10px;background:var(--r);color:#fff;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:12px;transition:.15s}
+.replay:hover{filter:brightness(.94)}
+.ehint{padding:10px 12px;border-radius:10px;background:#FBF7EC;border:1px solid #EBD9A7;color:#6E4900;font-size:11.5px;line-height:1.5}
+
+/* ===== PHONE ===== */
+.simtop{text-align:center;color:var(--mu);font-size:11.5px;font-weight:600;margin-bottom:12px}
+.simtop i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:6px;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.phone{width:390px;height:820px;padding:11px;border-radius:52px;background:linear-gradient(140deg,#1F3327,#070E0A);box-shadow:0 50px 90px -40px rgba(15,92,55,.6),0 0 0 2px #2B4036}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:42px;background:var(--soft)}
+.notch{position:absolute;z-index:200;top:9px;left:50%;width:118px;height:31px;transform:translateX(-50%);border-radius:20px;background:#000}
+.status{position:absolute;z-index:190;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;color:#fff;font-size:13px;font-weight:700;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+
+/* views */
+.view{position:absolute;inset:0;overflow-y:auto;padding-bottom:96px;opacity:0;pointer-events:none;transform:translateX(38px);transition:opacity .36s cubic-bezier(.2,.8,.2,1),transform .36s cubic-bezier(.2,.8,.2,1);scrollbar-width:none}
+.view.from-left{transform:translateX(-38px)}
+.view.out-left{transform:translateX(-28px)}
+.view.out-right{transform:translateX(28px)}
+.view::-webkit-scrollbar{display:none}
+.view.active{opacity:1;pointer-events:auto;transform:none}
+.view.active .rise>*{animation:rise .55s cubic-bezier(.16,1,.3,1) both}
+.rise>*:nth-child(2){animation-delay:.05s}.rise>*:nth-child(3){animation-delay:.1s}.rise>*:nth-child(4){animation-delay:.15s}.rise>*:nth-child(5){animation-delay:.2s}.rise>*:nth-child(6){animation-delay:.25s}.rise>*:nth-child(7){animation-delay:.3s}.rise>*:nth-child(n+8){animation-delay:.35s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* shared UI */
+.hdr{position:relative;padding:54px 18px 36px;color:#fff;background:linear-gradient(180deg,#167247 0%,#105635 100%);overflow:hidden}
+.hdr.sm{padding-bottom:24px;background:var(--g)}
+.hdr.soil{background:linear-gradient(180deg,#A67327 0%,#7E5316 100%)}
+.hdr>*:not(.hdrfield),.dhead>*:not(.hdrfield){position:relative;z-index:2}
+.dhead{position:relative;overflow:hidden}
+.hdr h1{font-size:20px;line-height:1.34;font-weight:600;letter-spacing:-.01em}
+.hdr small{display:block;margin-top:3px;font-size:13px;font-weight:400;opacity:.9}
+.hdrfield{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 86%;opacity:.24;mix-blend-mode:luminosity;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 45%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 45%,#000 100%);animation:hpan 14s ease-in-out infinite alternate}
+@keyframes hpan{from{transform:scale(1.04) translateX(0)}to{transform:scale(1.08) translateX(-10px)}}
+.body{position:relative;z-index:2;margin-top:-18px;padding:16px;border-radius:18px 18px 0 0;background:var(--soft)}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1;min-width:0}
+.ib{position:relative;width:40px;height:40px;flex:none;border:0;border-radius:10px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.16);cursor:pointer;transition:.15s}
+.ib:active{transform:scale(.94)}
+.ib .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:#F5B82E}
+.av{flex:none;width:44px;height:44px;border:2px solid rgba(255,255,255,.85);border-radius:50%;display:grid;place-items:center;color:#0B3F26;background:#D7F3E3;font-weight:800;font-size:13.5px}
+.card{margin-bottom:12px;padding:15px;border:1px solid var(--line);border-radius:var(--rad);background:#fff;box-shadow:0 1px 3px rgba(16,34,24,.04)}
+.card.dk{color:#fff;border:0;background:var(--gd)}
+.card.dk p{color:#DCEEE3}
+.card.wn{border-color:#E7C77A;background:#FEF9EC}
+.card.dg{border-color:#E8B3B9;background:#FDF2F3}
+.card.al{border-left:4px solid var(--y);border-radius:10px}
+.card.al.dg{border-left-color:var(--r);background:#fff;border-color:var(--line);border-left-width:4px}
+.card.al.wn{border-left-color:var(--y);background:#fff;border-color:var(--line);border-left-width:4px}
+.card.al.bl{border-left-color:var(--b);background:#fff;border-color:var(--line);border-left-width:4px}
+h2{font-size:18.5px;line-height:1.35;font-weight:600}
+h3{margin-bottom:8px;font-size:15.5px;font-weight:600}
+p{color:var(--mu);font-size:14.5px;line-height:1.62}
+.ic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:10px;color:var(--g);background:var(--gl)}
+.ic.r{color:var(--r);background:#FBE8EA}.ic.y{color:#945D00;background:#FDF3DC}.ic.b{color:var(--b);background:#E8F0FA}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;color:var(--gd);background:var(--gl);font-variant-numeric:tabular-nums}
+.pill.w{color:#fff;background:rgba(255,255,255,.2)}.pill.r{color:#8E0A1B;background:#FBE8EA}.pill.y{color:#7A4E00;background:#FDF3DC}.pill.b{color:#18457D;background:#E8F0FA}
+.btn{width:100%;min-height:52px;padding:10px 16px;border:0;border-radius:12px;display:flex;justify-content:center;align-items:center;gap:9px;font-size:15.5px;font-weight:600;cursor:pointer;transition:.16s;margin-bottom:10px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.red{color:#fff;background:var(--r)}
+.btn.red:hover{background:#B11925}
+.btn.gr{color:#fff;background:var(--g)}
+.btn.gr:hover{background:#115A38}
+.btn.gh{color:var(--ink);background:#fff;border:1.5px solid var(--line)}
+.btn.aud{color:var(--gd);background:var(--gl);border:1.5px solid #B5DBC5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{min-height:118px;padding:14px;border:1px solid var(--line);border-radius:var(--rad);background:#fff;text-align:left;cursor:pointer;transition:.16s;box-shadow:0 1px 2px rgba(16,34,24,.03)}
+.tile:active{transform:scale(.98)}
+.tile .ic{margin-bottom:10px}
+.tile b{display:block;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+.tile span{display:block;margin-top:3px;color:var(--mu);font-size:13px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0;padding-bottom:2px}
+.step:first-of-type{padding-top:4px}
+.step .num{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;color:var(--gd);background:var(--gl);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.step b{display:block;font-size:15px;font-weight:600;line-height:1.38}
+.step small{display:block;color:var(--mu);font-size:13.5px;line-height:1.55;margin-top:2px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{padding:12px 14px;border-radius:var(--rad-sm);font-size:13px;border:1px solid var(--line);background:#fff}
+.kpi b{display:block;margin-top:3px;font-size:16.5px;line-height:1.3}
+.kpi.lo{color:#8E0A1B;border-color:#E8B3B9;background:#FDF2F3}.kpi.co{color:#18457D;border-color:#BFD3EC;background:#F2F6FC}.kpi.sa{grid-column:span 2;color:#fff;border:0;background:var(--g)}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--gd);background:var(--gl);font-size:13px}
+.tbl tr:last-child td{border:0}
+.prog{height:10px;margin-top:8px;border-radius:6px;background:#E6ECE8;overflow:hidden}
+.prog i{display:block;width:0;height:100%;border-radius:inherit;background:var(--g);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+
+/* weather mood card */
+.wcard{position:relative;overflow:hidden;border:1.5px solid #EAD79F;background:linear-gradient(135deg,#FFFDF6 0%,#FFF5D8 58%,#FFE9B5 100%);transition:background .4s,border-color .4s}
+.wcard.rain{border-color:#B4D4EA;background:linear-gradient(135deg,#F5FAFD 0%,#E3F2FB 58%,#CBE4F6 100%)}
+.wcard.storm{border-color:#B9C4D6;background:linear-gradient(135deg,#EEF2F7 0%,#DCE4F0 58%,#C6D2E4 100%)}
+.wcard.fog{border-color:#C7D6CE;background:linear-gradient(135deg,#F6FAF8 0%,#E6EFEA 58%,#D3E2DA 100%)}
+.wcard .wray{transform-origin:center;animation:rot 20s linear infinite}
+.wcard .wglow{animation:wglow 3.2s ease-in-out infinite}
+@keyframes wglow{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.16);opacity:.8}}
+.wcard .wcloud{animation:wcloud 6s ease-in-out infinite alternate}
+@keyframes wcloud{from{transform:translateX(-5px)}to{transform:translateX(7px)}}
+.wcard .wrain line{animation:wdrop 1.1s linear infinite}
+.wcard .wrain line:nth-child(2){animation-delay:.35s}.wcard .wrain line:nth-child(3){animation-delay:.7s}.wcard .wrain line:nth-child(4){animation-delay:.2s}
+@keyframes wdrop{0%{transform:translateY(-6px);opacity:0}30%{opacity:.9}100%{transform:translateY(14px);opacity:0}}
+.wcard .wbolt{animation:wbolt 3.6s infinite}
+@keyframes wbolt{0%,84%,92%,100%{opacity:0}86%,90%{opacity:1}}
+.wcard .wmist{animation:wcloud 4.5s ease-in-out infinite alternate}
+.back{width:42px;height:42px;flex:none;border:0;border-radius:13px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.18);cursor:pointer}
+.switch{width:48px;height:28px;border:0;border-radius:20px;background:#C9D6CE;position:relative;cursor:pointer;transition:.25s}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.25s}
+.switch.on{background:var(--g)}.switch.on i{left:23px}
+
+/* nav */
+.nav{position:absolute;z-index:60;left:0;right:0;bottom:0;height:86px;display:flex;justify-content:space-around;align-items:center;padding-bottom:12px;background:rgba(255,255,255,.98);border-top:1px solid var(--line);border-radius:26px 26px 0 0;box-shadow:0 -6px 24px rgba(16,34,24,.08);transition:transform .35s}
+.nav.hide{transform:translateY(110%)}
+.navbg{position:absolute;inset:0;overflow:hidden;border-radius:26px 26px 0 0;pointer-events:none;z-index:0}
+.navbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 88%;filter:saturate(.85) contrast(1.08);opacity:.17;-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.65) 35%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.65) 35%,#000 100%);animation:hpan 14s ease-in-out infinite alternate}
+.nav button{position:relative;z-index:1;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mu);background:transparent;font-size:12px;font-weight:600;cursor:pointer}
+.nav button.on{color:var(--g)}
+.nav .fab{width:66px;height:66px;justify-content:center;margin-top:-30px;border-radius:50%;color:#fff;background:var(--r);box-shadow:0 14px 24px -10px rgba(200,30,43,.65)}
+.nav .fab svg{width:28px;height:28px}
+
+/* toast + sheet + drawer */
+.toast{position:absolute;z-index:180;left:16px;right:16px;bottom:100px;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;color:#fff;background:var(--ink);font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transform:translateY(20px);transition:.28s}
+.toast.show{opacity:1;transform:none}
+.ov{position:absolute;inset:0;z-index:150;opacity:0;pointer-events:none;background:rgba(8,16,12,.46);transition:.3s}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;z-index:160;left:0;right:0;bottom:0;max-height:78%;overflow-y:auto;padding:12px 18px 28px;border-radius:28px 28px 0 0;background:#fff;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.sheet.show{transform:none}
+.sheet .grab{width:44px;height:5px;margin:0 auto 14px;border-radius:5px;background:#D5E0D9}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--mu);margin-bottom:5px}
+.field select,.field input{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:500 14.5px "Noto Sans Bengali","Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--soft);outline:none}
+.drawer{position:absolute;z-index:160;top:0;right:0;bottom:0;width:84%;overflow-y:auto;border-radius:30px 0 0 30px;background:#fff;transform:translateX(105%);transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+.drawer.show{transform:none}
+.dhead{padding:60px 20px 24px;color:#fff;background:linear-gradient(135deg,var(--g),#0F5C37)}
+.drawer ul{list-style:none;padding:12px}
+.drawer li{display:flex;gap:14px;align-items:center;padding:13px 12px;border-radius:14px;font-size:14px;font-weight:600;cursor:pointer}
+.drawer li:hover{background:var(--gl)}
+.drawer li svg{color:var(--g)}
+
+/* ===== INTRO ===== */
+#intro{padding:0;overflow:hidden;background:#07140D}
+.sc{position:absolute;inset:0;opacity:0}
+.sc svg,.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rays{position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 9deg,transparent 9deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 8%,transparent 62%);mask-image:radial-gradient(circle,#000 8%,transparent 62%);animation:rot 48s linear infinite}
+.fl{position:absolute;bottom:-24px;width:13px;height:19px;border-radius:0 100% 0 100%;background:#7CF0AE;opacity:0}
+.playing .fl{animation:flt 6.5s ease-in infinite}
+@keyframes flt{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.75}100%{transform:translateY(-780px) translateX(46px) rotate(280deg);opacity:0}}
+.flyleaf{position:absolute;z-index:27;left:86%;top:60%;width:46px;height:46px;margin:-23px 0 0 -23px;opacity:0;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.flyleaf svg{width:100%;height:100%}
+.flyleaf .spots{animation:none}
+.playing .flyleaf{animation:flyl 12s cubic-bezier(.5,0,.2,1) forwards}
+.playing .flyleaf .spots{animation:spotfade 12s linear forwards}
+@keyframes flyl{0%,56%{opacity:0;left:86%;top:60%;transform:scale(.5) rotate(-10deg)}58%{opacity:1;left:86%;top:60%;transform:scale(1) rotate(-10deg)}67%{opacity:1;left:50%;top:38%;transform:scale(2.4) rotate(350deg)}71%{opacity:1;left:50%;top:38%;transform:scale(1.2) rotate(360deg)}74%,100%{opacity:0;left:50%;top:38%;transform:scale(.4) rotate(360deg)}}
+@keyframes spotfade{0%,60%{opacity:1}66%,100%{opacity:0}}
+.s1{transform-origin:68% 56%}.s2{transform-origin:62% 58%}
+.bgb{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) saturate(1.15) brightness(.7)}
+.frame{position:absolute;left:0;right:0;top:170px;height:430px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+.s1 .frame img{inset:auto;left:0;top:0;height:100%;width:auto;max-width:none;object-fit:fill;transform:scale(1.03);transform-origin:left center}
+.s2 img{object-position:50% 50%}
+.playing .s1 .frame img{animation:pan1 12s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes pan1{0%{transform:translateX(0) scale(1.03)}34%,100%{transform:translateX(-182px) scale(1.03)}}
+.s1 .spark{background:#FFF3B0;box-shadow:0 0 10px #FFE98A}
+.sunlight{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 82% 8%,rgba(255,244,190,.55),transparent 46%);animation:sunpulse 3.4s ease-in-out infinite}
+@keyframes sunpulse{50%{opacity:.5}}
+.phonepulse{position:absolute;left:50.5%;top:64.5%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2.5px solid #fff;border-radius:50%;box-shadow:0 0 12px rgba(124,240,174,.9);opacity:0;pointer-events:none}
+.playing .phonepulse{animation:ppulse 12s ease-out forwards}
+@keyframes ppulse{0%,38%{opacity:0;transform:scale(.5)}40%{opacity:1;transform:scale(1)}45%{opacity:0;transform:scale(1.9)}100%{opacity:0}}
+.scanbox{position:absolute;left:48.5%;top:52.8%;width:14.5%;height:10.5%;transform:rotate(12deg);overflow:hidden;border-radius:4px;opacity:0;pointer-events:none}
+.scanbox svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 4px rgba(124,240,174,.9))}
+.scanline{position:absolute;left:4%;right:4%;top:0;height:2.5px;border-radius:3px;background:linear-gradient(90deg,transparent,#7CF0AE,transparent);box-shadow:0 0 10px #7CF0AE;opacity:0}
+.playing .scanbox{animation:sbx 12s ease forwards}
+@keyframes sbx{0%,40%{opacity:0;transform:rotate(12deg) scale(1.15)}43%{opacity:1;transform:rotate(12deg) scale(1)}58%{opacity:1;transform:rotate(12deg) scale(1)}62%,100%{opacity:0;transform:rotate(12deg)}}
+.playing .scanline{animation:sln 12s ease-in-out forwards}
+@keyframes sln{0%,42%{opacity:0;top:0}43%{opacity:1;top:0}48%{opacity:1;top:calc(100% - 3px)}52%{opacity:1;top:0}55%{opacity:1;top:calc(100% - 3px)}56%,100%{opacity:0}}
+.reschip{position:absolute;left:34%;top:43%;display:flex;align-items:center;gap:7px;padding:7px 13px 7px 8px;border-radius:30px;background:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);opacity:0;white-space:nowrap}
+.reschip b{font-size:13.5px;color:var(--gd)}
+.rck{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--g)}
+.rck svg{position:static;width:14px;height:14px}
+.playing .reschip{animation:rchip 12s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes rchip{0%,53%{opacity:0;transform:translateY(14px) scale(.6)}57%,63%{opacity:1;transform:none}67%,100%{opacity:0;transform:translateY(-8px)}}
+.playing .s1{animation:cam1 12s cubic-bezier(.36,0,.18,1) forwards}
+.playing .s2{animation:cam2 12s cubic-bezier(.36,0,.18,1) forwards}
+.playing .s3{animation:cam3 12s cubic-bezier(.36,0,.18,1) forwards}
+@keyframes cam1{0%{opacity:0;transform:scale(1.04)}5%,27%{opacity:1}34%,100%{opacity:0;transform:scale(1.62)}}
+@keyframes cam2{0%,27%{opacity:0;transform:scale(.86)}34%{opacity:1;transform:scale(1)}60%{opacity:1;transform:scale(1.22)}67%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes cam3{0%,60%{opacity:0;transform:scale(1.15)}70%,100%{opacity:1;transform:scale(1)}}
+.s3{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2BA26C,#13713F 42%,#083F26)}
+.lstack{position:relative;text-align:center;margin-top:-30px}
+.mark{position:relative;width:112px;height:112px;margin:0 auto 20px;display:grid;place-items:center;border-radius:34px;background:#fff;box-shadow:0 26px 50px -22px rgba(0,0,0,.55)}
+.mark svg{position:static;width:74px;height:74px}
+.playing .mark{animation:markPop 12s cubic-bezier(.2,1.5,.35,1) forwards}
+@keyframes markPop{0%,66%{opacity:0;transform:scale(.3) rotate(-14deg)}73%,100%{opacity:1;transform:none}}
+.ring{position:absolute;top:0;left:50%;width:112px;height:112px;margin-left:-56px;border:2.5px solid var(--mint);border-radius:40px;opacity:0}
+.playing .ring{animation:ringOut 12s ease-out forwards}
+.playing .ring.r2{animation-delay:.3s}
+@keyframes ringOut{0%,69%{opacity:0;transform:scale(1)}72%{opacity:.8}86%,100%{opacity:0;transform:scale(2)}}
+.wm{color:#fff;font-size:58px;font-weight:800;line-height:1;letter-spacing:-2.6px;opacity:0}
+.tg{margin-top:12px;color:#D8FFE9;font-size:15.5px;font-weight:600;opacity:0}
+.tgb{margin-top:4px;color:#A7E9C6;font-size:15px;font-weight:600;opacity:0}
+.playing .wm{background:linear-gradient(105deg,#fff 0%,#fff 40%,#C4FFE0 50%,#fff 60%,#fff 100%) 100% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up 12s cubic-bezier(.16,1,.3,1) forwards,wshim 2.6s ease-in-out 9.4s infinite}
+@keyframes wshim{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.playing .tg{animation:up 12s cubic-bezier(.16,1,.3,1) .3s forwards}
+.playing .tgb{animation:up 12s cubic-bezier(.16,1,.3,1) .45s forwards}
+@keyframes up{0%,68%{opacity:0;transform:translateY(22px)}76%,100%{opacity:1;transform:none}}
+.spark{position:absolute;border-radius:50%;background:var(--mint);opacity:0}
+.playing .spark{animation:spk 4.4s linear infinite}
+@keyframes spk{0%{opacity:0;transform:translateY(0)}15%{opacity:.75}100%{opacity:0;transform:translateY(-190px)}}
+.cap{position:absolute;z-index:30;left:26px;right:26px;bottom:120px;text-align:center;color:#fff;opacity:0;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+.cap b{display:block;font-size:21px;line-height:1.25}
+.cap span{display:block;margin-top:5px;font-size:15px;opacity:.88}
+.playing .cap1{animation:capA 12s ease forwards}
+.playing .cap2{animation:capB 12s ease forwards}
+@keyframes capA{0%{opacity:0;transform:translateY(14px)}9%,24%{opacity:1;transform:none}30%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes capB{0%,36%{opacity:0;transform:translateY(14px)}43%,56%{opacity:1;transform:none}62%,100%{opacity:0;transform:translateY(-10px)}}
+.vig{position:absolute;inset:0;z-index:25;pointer-events:none;background:linear-gradient(to top,rgba(5,22,12,.72) 0%,rgba(5,22,12,.18) 38%,transparent 65%)}
+.flash{position:absolute;inset:0;z-index:28;background:#fff;opacity:0;pointer-events:none}
+.playing .flash{animation:flash 12s linear forwards}
+@keyframes flash{0%,32.6%{opacity:0}33.4%{opacity:.55}35%,65.6%{opacity:0}66.4%{opacity:.5}68%,100%{opacity:0}}
+.skip{position:absolute;z-index:50;top:54px;right:22px;padding:9px 16px;border:1.5px solid rgba(255,255,255,.45);border-radius:30px;background:rgba(10,30,20,.35);backdrop-filter:blur(8px);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+.ibar{position:absolute;z-index:50;left:30px;right:30px;bottom:64px;height:4px;border-radius:10px;background:rgba(255,255,255,.22);overflow:hidden}
+.ibar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#FFF0A6)}
+.playing .ibar i{animation:fill 11.4s linear forwards}
+@keyframes fill{to{width:100%}}
+.sway{transform-box:fill-box;transform-origin:bottom center;animation:sw 4.2s ease-in-out infinite}
+.d1{animation-delay:-.4s}.d2{animation-delay:-.9s}.d3{animation-delay:-1.5s}.d4{animation-delay:-2.1s}.d5{animation-delay:-2.8s}.d6{animation-delay:-3.4s}
+@keyframes sw{0%,100%{transform:rotate(-2.8deg)}50%{transform:rotate(3.2deg)}}
+.swing{transform-box:fill-box;transform-origin:12% 14%;animation:swing 2.1s cubic-bezier(.5,0,.4,1) infinite}
+@keyframes swing{0%{transform:rotate(-26deg)}38%{transform:rotate(22deg)}52%{transform:rotate(34deg)}78%{transform:rotate(-8deg)}100%{transform:rotate(-26deg)}}
+.bow{transform-box:fill-box;transform-origin:bottom center;animation:bow 2.1s cubic-bezier(.5,0,.4,1) infinite}
+@keyframes bow{0%,100%{transform:rotate(-2deg)}45%{transform:rotate(7deg)}75%{transform:rotate(1deg)}}
+.fc{transform-box:fill-box;transform-origin:bottom center;animation:fc 2.1s cubic-bezier(.4,0,.3,1) infinite}
+.fc.c2{animation-delay:.1s}
+@keyframes fc{0%,40%{transform:rotate(0);opacity:1}58%{transform:rotate(52deg) translate(7px,5px);opacity:1}78%{transform:rotate(74deg) translate(14px,11px);opacity:0}79%,100%{opacity:0}}
+.birds{animation:birds 22s linear infinite}
+@keyframes birds{from{transform:translate(-70px,6px)}to{transform:translate(460px,-30px)}}
+.shim{animation:shim 6s ease-in-out infinite}
+@keyframes shim{0%,100%{opacity:.3;transform:translateX(-5px)}50%{opacity:.8;transform:translateX(8px)}}
+.breathe{transform-box:fill-box;transform-origin:bottom center;animation:br 4.4s ease-in-out infinite}
+@keyframes br{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-2.5px) rotate(.4deg)}}
+.tail{transform-box:fill-box;transform-origin:8% 12%;animation:tail 2.8s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(12deg)}}
+.playing .brk{animation:brk 12s ease forwards}
+.playing .swp{animation:swp 12s cubic-bezier(.4,0,.5,1) forwards}
+.playing .res{animation:res 12s cubic-bezier(.2,1.5,.4,1) forwards}
+.playing .beam{animation:bm 12s ease forwards}
+@keyframes brk{0%,36%{opacity:0}41%,58%{opacity:1}63%,100%{opacity:0}}
+@keyframes swp{0%,40%{opacity:0;transform:translateY(0)}43%{opacity:1;transform:translateY(0)}52%{opacity:1;transform:translateY(96px)}55%,100%{opacity:0;transform:translateY(96px)}}
+@keyframes res{0%,53%{opacity:0;transform:scale(.4)}58%,62%{opacity:1;transform:scale(1)}66%,100%{opacity:0}}
+@keyframes bm{0%,36%{opacity:0}42%,58%{opacity:.55}63%,100%{opacity:0}}
+
+/* ===== SCAN ===== */
+#scan{color:#fff;background:#0B1510}
+.swrap{padding:62px 18px 24px}
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid rgba(255,255,255,.32);padding:10px 15px;border-radius:30px;color:#fff;background:rgba(255,255,255,.14);font-size:14.5px;font-weight:700;cursor:pointer}
+.tabs button.on{color:#0B1510;background:var(--mint);border-color:var(--mint)}
+.cam{position:relative;height:400px;overflow:hidden;border-radius:28px;background:radial-gradient(circle at 50% 40%,#2D633D,#132A1B 56%,#08100C)}
+.cam .subj{position:absolute;left:50%;top:50%;width:220px;transform:translate(-50%,-50%) rotate(-12deg);animation:lb 4s ease-in-out infinite}
+@keyframes lb{50%{transform:translate(-50%,-50%) rotate(-7deg) scale(1.03)}}
+.sline{position:absolute;left:42px;right:42px;height:3px;background:linear-gradient(90deg,transparent,var(--mint),transparent);box-shadow:0 0 18px var(--mint);animation:sl 2s ease-in-out infinite alternate}
+@keyframes sl{from{top:50px}to{top:345px}}
+.cor{position:absolute;width:38px;height:38px;border:3px solid var(--mint)}
+.k1{top:36px;left:36px;border-right:0;border-bottom:0;border-radius:11px 0 0}.k2{top:36px;right:36px;border-left:0;border-bottom:0;border-radius:0 11px 0 0}.k3{bottom:36px;left:36px;border-right:0;border-top:0;border-radius:0 0 0 11px}.k4{bottom:36px;right:36px;border-left:0;border-top:0;border-radius:0 0 11px}
+.anl{position:absolute;inset:0;z-index:5;display:none;place-items:center;background:rgba(8,16,12,.9);text-align:center;padding:20px}
+.anl.show{display:grid}
+.spin{width:58px;height:58px;margin:0 auto 14px;border:5px solid rgba(255,255,255,.14);border-top-color:var(--mint);border-radius:50%;animation:rot .9s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:0 12px}
+.shut{width:76px;height:76px;border:4px solid #fff;border-radius:50%;background:var(--r);cursor:pointer;transition:.15s}
+.shut:active{transform:scale(.92)}
+.side{width:50px;height:50px;border:0;border-radius:16px;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.12);cursor:pointer}
+
+/* ===== CHAT ===== */
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:88%;padding:13px 15px;border-radius:18px;font-size:15.5px;line-height:1.6}
+.bub.f{align-self:flex-end;color:var(--gd);background:var(--gl);border-bottom-right-radius:5px}
+.bub.a{align-self:flex-start;border:1.5px solid var(--line);background:#fff;border-bottom-left-radius:5px}
+.typing{align-self:flex-start;display:none;gap:4px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:#fff}
+.typing.show{display:flex}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mu);animation:bd 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bd{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+.chatdock{position:sticky;z-index:30;margin:0;bottom:-4px;padding:30px 12px 8px;margin-top:-30px;background:linear-gradient(to bottom,rgba(243,248,245,0),var(--soft) 30px)}
+#chat{display:flex;flex-direction:column}
+#chat .body{flex:1 0 auto;padding-bottom:20px!important}
+.quick{display:flex;gap:7px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:none;padding:9px 14px;border:1.5px solid var(--line);border-radius:20px;background:#fff;color:var(--gd);font-family:"Noto Sans Bengali",sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.inbar{display:flex;gap:8px;padding:8px;border:1.5px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 10px 24px -18px rgba(0,0,0,.3)}
+.inbar input{flex:1;min-width:0;border:0;outline:0;padding:0 8px;font-family:"Noto Sans Bengali","Plus Jakarta Sans",sans-serif;font-size:15px;background:transparent}
+.send{width:44px;height:44px;flex:none;border:0;border-radius:15px;display:grid;place-items:center;color:#fff;background:var(--g);cursor:pointer}
+
+.hitem{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:9px;cursor:pointer}
+.hitem:active{transform:scale(.98)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);cursor:pointer;margin-bottom:12px}
+.chk input{width:20px;height:20px;accent-color:var(--g);margin-top:2px;flex:none}
+
+@media(max-width:1000px){body{flex-direction:column;align-items:center}.editor{position:relative;top:0;width:min(390px,100%)}}
+@media(max-width:430px){body{padding:0;gap:0}.editor{border-radius:0}.phone{width:100vw;height:100vh;padding:0;border-radius:0}.screen{border-radius:0}.simtop{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= EDITOR ================= -->
+<aside class="editor">
+  <div class="ebrand"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#1E8A56"/><path d="M30 46C18 39 16 25 30 12c14 13 12 27 0 34z" fill="#7CF0AE"/><path d="M30 45V21M30 34l-7-6M30 29l7-6" fill="none" stroke="#0A4A2D" stroke-width="2.8" stroke-linecap="round"/></svg>Chops</div>
+  <small>Working demo · Design pages</small>
+  <button class="replay" onclick="go('intro')">▶ Replay full demo from intro</button>
+  <div class="lbl">Pages (click to edit)</div>
+  <div class="plist" id="plist"></div>
+  <div class="ehint"><b>Flow:</b> Intro → Home → Scan → AI workflow → Result → Ask Chops / Officer. Pick a crop tab on the scan screen to get a different result. Pick <b>Soil</b> to see the soil workflow. Jute and maize fall below the 70% confidence threshold, so those results show the uncertainty path.</div>
+</aside>
+
+<!-- ================= PHONE ================= -->
+<div>
+<div class="simtop"><i></i>Mobile simulator · 390 × 820</div>
+<main class="phone"><div class="screen" id="screen">
+  <div class="notch"></div>
+  <div class="status"><span id="clock">9:41</span><span>
+    <svg width="58" height="13" viewBox="0 0 58 13" fill="currentColor"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><path d="M22 4.4a7 7 0 018.6 0l1.2-1.4a9 9 0 00-11 0zM24.4 7.3a4 4 0 013.8 0l1.3-1.5a6 6 0 00-6.4 0zm.9 2.2 1.8 2 1.8-2a3 3 0 00-3.6 0z"/><rect x="40" y="2" width="14" height="9" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="41.4" y="3.4" width="10" height="6.2" rx="1.2"/><rect x="55" y="5" width="1.4" height="3" rx=".7"/></svg></span></div>
+
+  <!-- ===== 1 INTRO ===== -->
+  <section class="view" id="intro">
+    <div class="sc s1">
+      <div class="bgb" style="background-image:url(assets/intro-farm.jpg)"></div><div class="frame"><img src="assets/intro-farm.jpg" alt="মাঠে কাজ করছেন কৃষকরা"></div>
+      <span class="spark" style="left:12%;bottom:22%;width:5px;height:5px;animation-delay:-.4s"></span>
+      <span class="spark" style="left:38%;bottom:16%;width:4px;height:4px;animation-delay:-1.6s"></span>
+      <span class="spark" style="left:66%;bottom:20%;width:6px;height:6px;animation-delay:-2.6s"></span>
+      <span class="spark" style="left:86%;bottom:14%;width:4px;height:4px;animation-delay:-3.4s"></span>
+      <div class="sunlight"></div>
+    </div>
+
+    <div class="sc s2">
+      <img src="assets/intro-scan.jpg" alt="কৃষক রোগাক্রান্ত পাতার ছবি তুলছেন">
+      <div class="phonepulse"></div>
+      <div class="scanbox">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 22V8a5 5 0 015-5h14M78 3h14a5 5 0 015 5v14M97 78v14a5 5 0 01-5 5H78M22 97H8a5 5 0 01-5-5V78" fill="none" stroke="#7CF0AE" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        <i class="scanline"></i>
+      </div>
+      <div class="reschip"><span class="rck"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><b>রোগের লক্ষণ পাওয়া গেছে</b></div>
+    </div>
+
+    <div class="sc s3">
+      <div class="rays"></div>
+      <span class="fl" style="left:14%;animation-delay:-.5s"></span><span class="fl" style="left:32%;animation-delay:-2.2s"></span><span class="fl" style="left:58%;animation-delay:-3.6s"></span><span class="fl" style="left:76%;animation-delay:-1.4s"></span><span class="fl" style="left:90%;animation-delay:-4.8s"></span>
+      <span class="spark" style="left:18%;bottom:30%;width:6px;height:6px;animation-delay:-.4s"></span>
+      <span class="spark" style="left:34%;bottom:24%;width:4px;height:4px;animation-delay:-1.6s"></span>
+      <span class="spark" style="left:62%;bottom:28%;width:5px;height:5px;animation-delay:-2.6s"></span>
+      <span class="spark" style="left:80%;bottom:22%;width:4px;height:4px;animation-delay:-3.4s"></span>
+      <div class="lstack">
+        <div style="position:relative"><i class="ring"></i><i class="ring r2"></i>
+          <div class="mark"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#1E8A56"/><path d="M30 46C18 39 16 25 30 12c14 13 12 27 0 34z" fill="#7CF0AE"/><path d="M30 45V21M30 34l-7-6M30 29l7-6" fill="none" stroke="#0A4A2D" stroke-width="2.8" stroke-linecap="round"/><path d="M11 21v-8h8M49 21v-8h-8M11 39v8h8M49 39v8h-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="wm">Chops</div>
+        <div class="tg bn">একটি ছবি, সঠিক কৃষি সিদ্ধান্ত</div>
+        <div class="tgb bn">আপনার পকেটের কৃষিবিদ</div>
+      </div>
+    </div>
+
+    <div class="flyleaf"><svg viewBox="0 0 60 60"><path d="M30 54C14 44 10 24 30 6c20 18 16 38 0 48z" fill="#2BA26C" stroke="#7CF0AE" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 52V16M30 28l-8-6M30 38l-9-6M30 28l8-6M30 38l9-6" stroke="#0C4F30" stroke-width="2" stroke-linecap="round" fill="none"/><g class="spots"><circle cx="23" cy="34" r="4" fill="#D97724"/><circle cx="38" cy="26" r="3" fill="#B45309"/></g></svg></div>
+    <div class="vig"></div><div class="flash"></div>
+    <div class="cap cap1"><b class="bn">প্রতি মৌসুমে একই প্রশ্ন</b><span class="bn">ফসলের কী হয়েছে, কে বলবে?</span></div>
+    <div class="cap cap2"><b class="bn">একটি ছবি তুলুন</b><span class="bn">রোগ চিনে সমাধান পান</span></div>
+    <button class="skip" onclick="go('home')">এগিয়ে যান</button>
+    <div class="ibar"><i></i></div>
+  </section>
+
+  <!-- ===== 2 HOME ===== -->
+  <section class="view" id="home">
+    <div class="hdr">
+      <img class="hdrfield" src="assets/header-field.jpg" alt="">
+      <div class="row" style="position:relative;z-index:2">
+        <div class="av">রহিমা</div>
+        <div class="sp"><h1 id="greet">আসসালামু আলাইকুম, রহিমা</h1><small>শিবগঞ্জ, বগুড়া · ৩টি জমি</small></div>
+        <button class="ib" onclick="go('alerts')" aria-label="সতর্কতা"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><i class="dot"></i></button>
+        <button class="ib" onclick="openDrawer()" aria-label="মেনু"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M8 12h12M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <div class="body rise">
+      <div class="card row wcard" id="wCard" style="cursor:pointer" onclick="go('weather')">
+        <div class="sp" style="position:relative;z-index:2">
+          <p style="font-size:13.5px">শিবগঞ্জ · <span id="wtime">এইমাত্র পাওয়া আবহাওয়া</span></p>
+          <b id="wTemp" style="display:block;font-size:34px;line-height:1.1;margin:4px 0">২৭° সে.</b>
+          <p id="wDesc" style="font-size:14px">রোদ আছে · বাতাস ভেজা (৮২%) · রোগের ঝুঁকি <b style="color:#9A6700">মাঝারি</b></p>
+          <span style="display:inline-block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--g)">৭ দিনের আবহাওয়া দেখুন →</span>
+        </div>
+        <div id="wIcon" style="position:relative;z-index:2;flex:none;width:72px;height:64px">
+          <svg viewBox="0 0 72 64" width="72" height="64">
+            <circle class="wglow" cx="38" cy="28" r="22" fill="#FDE08D" style="transform-box:fill-box;transform-origin:center"/>
+            <g class="wray" style="transform-box:fill-box;transform-origin:center">
+              <circle cx="38" cy="28" r="11" fill="#F5B82E"/>
+              <g stroke="#F5B82E" stroke-width="3" stroke-linecap="round"><path d="M38 7v5M38 44v5M17 28h5M54 28h5M23 13l3.5 3.5M49.5 39.5l3.5 3.5M23 43l3.5-3.5M49.5 16.5l3.5-3.5"/></g>
+            </g>
+            <path class="wcloud" d="M14 50h30a9 9 0 002-18 12 12 0 00-23-2 8 8 0 00-9 20z" fill="#fff" stroke="#E2DEC9" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="card wn row" style="cursor:pointer" onclick="go('alerts')">
+        <div class="ic y"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18h0"/></svg></div>
+        <div class="sp"><b style="font-size:16px">আলুতে নাবী ধসা রোগের ভয়</b><p>আগামী ৩ দিন রাত ঠান্ডা ও কুয়াশা থাকবে। আজ আলু শস্য দেখুন।</p></div>
+      </div>
+      <button class="btn aud" onclick="speakText('আসসালামু আলাইকুম রহিমা। আজ শিবগঞ্জে তাপমাত্রা ২৭ ডিগ্রি। আগামী ৩ দিন আলুতে নাবী ধসা রোগের ভয় আছে, তাই আলু শস্য পরীক্ষা করুন। ছবি তুলতে নিচের লাল বোতামে চাপ দিন।')"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/></svg>আজকের খবর মুখে শুনুন</button>
+      <button class="btn red" onclick="go('scan')"><svg class="i" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 012-2h3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/><circle cx="12" cy="12" r="3.5"/></svg>শস্য বা মাটির ছবি তুলুন</button>
+      <div class="g2">
+        <button class="tile" onclick="openLibrary()"><div class="ic r"><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></svg></div><b>রোগ ও পোকা</b><span>৫টি প্রধান ফসল</span></button>
+        <button class="tile" onclick="go('alerts')"><div class="ic y"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5"/></svg></div><b>আবহাওয়া সতর্কতা</b><span>ঝড়, বৃষ্টি ও রোগ</span></button>
+        <button class="tile" onclick="go('soil')"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></div><b>মাটির অবস্থা</b><span>ছবি ও মাটি কার্ড</span></button>
+        <button class="tile" onclick="go('history')"><div class="ic b"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>আগের ছবি</b><span id="histCount">৩টি ছবি জমা আছে</span></button>
+      </div>
+      <div class="card dk">
+        <span class="pill w">সহজ নিয়ম</span>
+        <h2 style="margin:8px 0 4px">ভালো ছবি তোলার নিয়ম</h2>
+        <p>ভালো আলোতে, আক্রান্ত শস্যের ১ হাত দূর থেকে পরিষ্কার ছবি তুলুন।</p>
+        <button class="btn" style="background:#fff;color:var(--gd);min-height:48px;margin:12px 0 0;font-size:16px" onclick="openHowTo()">নিয়ম দেখুন</button>
+      </div>
+      <div class="card row">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg></div>
+        <span class="sp" style="font-size:16px;font-weight:700">বাংলায় কথা বলে শোনান</span>
+        <button class="switch on" id="voiceSw" onclick="toggleVoice()" aria-label="Voice"><i></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3 SCAN ===== -->
+  <section class="view" id="scan">
+    <div class="swrap">
+      <div class="row" style="margin-bottom:14px">
+        <button class="back" onclick="go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="sp"><h2 style="color:#fff">ছবি তুলুন</h2><p style="color:rgba(255,255,255,.85)">শস্য বা মাটির ওপর ক্যামেরা ধরুন</p></div>
+        <span class="pill w">অটো চিনবে</span>
+      </div>
+      <div class="cam">
+        <svg class="subj" id="leafSvg" viewBox="0 0 200 200"><path d="M100 185C40 150 20 80 100 15c80 65 60 135 0 170z" fill="#4E9A5C"/><path d="M100 185V40M100 80l-30-22M100 110l-36-24M100 140l-30-20M100 80l30-22M100 110l36-24M100 140l30-20" stroke="#2F6B3B" stroke-width="3" fill="none"/><ellipse cx="72" cy="105" rx="16" ry="11" fill="#6B4A22" opacity=".85"/><ellipse cx="128" cy="135" rx="12" ry="8" fill="#6B4A22" opacity=".8"/><ellipse cx="118" cy="70" rx="8" ry="5" fill="#7A5528" opacity=".7"/></svg>
+        <svg class="subj" id="soilSvg" viewBox="0 0 200 200" style="display:none"><rect x="10" y="30" width="180" height="140" rx="20" fill="#9C7A52"/><path d="M30 60l30 20 10 40 40 10M110 130l30-30 40 10M60 80l50-30 30 20M70 120l-20 35M140 100l10 50" stroke="#5E4128" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="50" cy="150" r="5" fill="#7E6040"/><circle cx="160" cy="55" r="4" fill="#7E6040"/></svg>
+        <img id="uploadedPhoto" alt="আপলোড করা ছবি" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <i class="cor k1"></i><i class="cor k2"></i><i class="cor k3"></i><i class="cor k4"></i><i class="sline"></i>
+        <div class="anl" id="anl"><div><div class="spin"></div><b style="color:#fff;font-size:18px" id="anlText">ছবি দেখা হচ্ছে…</b><p class="bn" style="color:rgba(255,255,255,.8);margin-top:6px" id="anlBn">একটু অপেক্ষা করুন</p></div></div>
+      </div>
+      <p style="text-align:center;color:rgba(255,255,255,.9);margin-top:12px;font-size:15px" id="scanTip">ভালো আলোতে · আক্রান্ত শস্য · ১ হাত দূর থেকে</p>
+      <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+      <div class="ctrl">
+        <button class="side" onclick="$('photoInput').click()" aria-label="গ্যালারি"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-11 11"/></svg></button>
+        <div class="shut" onclick="analyse()" role="button" aria-label="ছবি তুলুন"></div>
+        <button class="side" onclick="toast('ফ্ল্যাশ লাইট চালু')" aria-label="ফ্ল্যাশ"><svg class="i" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 AI WORKFLOW ===== -->
+  <section class="view" id="router">
+    <div class="hdr sm"><img class="hdrfield" src="assets/header-field.jpg" alt=""><div class="row">
+      <button class="back" onclick="go('scan')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div><h1>ছবি যাচাই</h1><small>ছবি → আবহাওয়া → সঠিক পরামর্শ</small></div>
+    </div></div>
+    <div class="body rise">
+      <div class="card"><span class="pill" id="rPill">শস্যের ছবি</span><h2 style="margin-top:8px" id="rTitle">শস্যের সমস্যা পাওয়া গেছে</h2><p id="rDesc"></p></div>
+      <div class="card">
+        <div class="step"><div class="num">১</div><div><b>ছবি পরিষ্কার আছে</b><small>শস্যের অংশ ও লক্ষণ ভালোভাবে দেখা যাচ্ছে।</small></div></div>
+        <div class="step"><div class="num">২</div><div><b>ফসল ও আবহাওয়া দেখা হয়েছে</b><small id="rCtx"></small></div></div>
+        <div class="step"><div class="num">৩</div><div><b>সরকারি কৃষি গাইড মেলানো হয়েছে</b><small id="rSrc"></small></div></div>
+      </div>
+      <div class="card al wn"><p style="margin:0"><b style="color:var(--ink)">নিরাপদ নিয়ম:</b> অনুমোদন ছাড়া কোনো রাসায়নিক ওষুধ বা মাপ দেওয়া হয় না।</p></div>
+      <button class="btn gr" style="margin-top:4px" id="rBtn" onclick="go(scanCrop==='Soil'?'soil':'crop')">ফলাফল দেখুন →</button>
+    </div>
+  </section>
+
+  <!-- ===== 5 CROP RESULT ===== -->
+  <section class="view" id="crop">
+    <div class="hdr sm"><img class="hdrfield" src="assets/header-field.jpg" alt=""><div class="row">
+      <button class="back" onclick="go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="sp"><h1 id="cTitle">সম্ভবত ধানের ব্লাস্ট রোগ</h1><small class="bn" id="cBn">ব্লাস্ট রোগ · নিশ্চিত নয়</small></div>
+      <span class="pill w" id="cCrop">ধান</span>
+    </div></div>
+    <div class="body rise">
+      <button class="btn aud" onclick="speak()"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/></svg>বাংলায় ফলাফল শুনুন</button>
+      <div class="card">
+        <div class="row"><div class="sp"><span class="pill y" id="cRisk">মাঝারি ঝুঁকি</span><h2 style="margin-top:8px">ছবিতে যা দেখা গেছে</h2><p id="cEv"></p></div><div class="ic r"><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></svg></div></div>
+        <div class="row" style="margin-top:12px"><b class="sp" style="font-size:15px" id="cConfLbl">সম্ভাবনা</b><b style="color:var(--g);font-size:18px" id="cConf">৭৮%</b></div>
+        <div class="prog"><i id="cBar" data-w="78%"></i></div>
+      </div>
+      <div class="card dg" id="cLow" style="display:none"><h3>ছবি স্পষ্ট নয় (৭০%-এর কম)</h3><p>ছবিটি ভালোভাবে বোঝা যাচ্ছে না। আক্রান্ত শস্যের একটি পরিষ্কার ছবি আবার তুলুন, অথবা কৃষি কর্মকর্তাকে দেখান।</p><button class="btn gh" style="margin:10px 0 0;min-height:48px" onclick="go('scan')">আবার ছবি তুলুন</button></div>
+      <div class="split">
+        <div class="kpi lo">অবহেলা করলে<b>ফসল নষ্টের ভয়</b></div>
+        <div class="kpi co">ব্যবস্থা নিন<b id="cAct">৩-৫ দিনের মধ্যে</b></div>
+        <div class="kpi sa">এখন করণীয়<b id="cMove">জমি দেখুন ও সরকারি পরামর্শ মানুন</b></div>
+      </div>
+      <div class="card">
+        <h3>কী কী করবেন (ধাপে ধাপে)</h3>
+        <div class="step"><div class="num">১</div><div><b>জমির ১০টি গাছ ঘুরে দেখুন</b><small>একই দাগ কয়টি গাছে আছে খেয়াল করুন।</small></div></div>
+        <div class="step"><div class="num">২</div><div><b>বেশি নষ্ট অংশ তুলে ফেলুন</b><small>আক্রান্ত শস্যের অংশ জমি বা পানিতে ফেলবেন না।</small></div></div>
+        <div class="step"><div class="num">৩</div><div><b>অনুমোদিত পরামর্শ মেনে চলুন</b><small>কৃষি অফিস বা বারি/ব্রি-এর নির্দেশনা অনুযায়ী কাজ করুন।</small></div></div>
+        <div class="step"><div class="num">৪</div><div><b>রোগ ছড়ালে কর্মকর্তাকে জানান</b><small>এক চাপেই ছবি ও তথ্য পাঠাতে পারবেন।</small></div></div>
+      </div>
+      <div class="card wn"><h3>ওষুধ ব্যবহারে সতর্কতা</h3><p>চপস নিজে থেকে কোনো বিষ বা ওষুধের নাম/মাপ বানিয়ে বলে না। সঠিক ওষুধ জানতে কৃষি কর্মকর্তার পরামর্শ নিন।</p></div>
+      <div class="split">
+        <button class="btn gr" style="margin:0" onclick="go('chat')"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg>প্রশ্ন করুন</button>
+        <button class="btn gh" style="margin:0" onclick="go('officer')"><svg class="i" viewBox="0 0 24 24"><path d="M22 17v3a2 2 0 01-2 2A18 18 0 012 4a2 2 0 012-2h3l2 5-2 1a11 11 0 006 6l1-2 5 2z"/></svg>কর্মকর্তা</button>
+      </div>
+      <div class="split" style="margin-top:4px">
+        <button class="btn gh" style="margin:0;min-height:48px;font-size:15px" onclick="toast('ধন্যবাদ! আপনার মতামত রাখা হয়েছে')">✓ ঠিক আছে</button>
+        <button class="btn gh" style="margin:0;min-height:48px;font-size:15px" onclick="toast('জানানো হয়েছে। বিশেষজ্ঞ দেখবেন')">✕ ভুল মনে হচ্ছে</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6 SOIL RESULT ===== -->
+  <section class="view" id="soil">
+    <div class="hdr sm soil"><img class="hdrfield" src="assets/header-soil.jpg" style="object-position:center" alt=""><div class="row">
+      <button class="back" onclick="go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="sp"><h1>মাটির অবস্থা</h1><small>ছবি দেখে প্রাথমিক ধারণা</small></div>
+      <span class="pill w">মাটি</span>
+    </div></div>
+    <div class="body rise">
+      <button class="btn aud" onclick="speakText('মাটি শুকনো ও ফাটা দেখা যাচ্ছে। গত ৭ দিন বৃষ্টি হয়নি। সেচ দেওয়ার আগে আঙুল দিয়ে ৫ সেমি নিচের মাটি ভিজা কি না দেখে নিন।')"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/></svg>বাংলায় শুনুন</button>
+      <div class="card"><span class="pill y">মাটি শুকনো ও ফাটা</span><h2 style="margin-top:8px">ওপরের মাটি শুকিয়ে গেছে</h2><p>গত ৭ দিন তেমন বৃষ্টি হয়নি। শুধু ছবি দেখে ওপরের শুকনো ভাব বোঝা যায়।</p></div>
+      <div class="card"><h3>ছবি দেখে যা বোঝা যায়</h3>
+        <div class="step"><div class="num">✓</div><div><b>মাটি শুকনো ও ফাটা</b><small>ছবিতে পরিষ্কার দেখা যাচ্ছে।</small></div></div>
+        <div class="step"><div class="num">✓</div><div><b>মাটির ওপর শক্ত আস্তরণ</b><small>হাত দিয়ে ছুঁয়ে নিশ্চিত হোন।</small></div></div>
+      </div>
+      <div class="card dg"><h3>ছবি দেখে যা মাপা যায় না</h3>
+        <div class="g2" style="margin:0"><span class="pill r">মাটির অম্লতা (pH)</span><span class="pill r">সারের ঘাটতি</span><span class="pill r">লবণাক্ততা</span><span class="pill r">ভেতরের রস</span><span class="pill r">অণুখাদ্য</span><span class="pill r">সারের সঠিক মাপ</span></div>
+      </div>
+      <div class="card" id="soilCard"><h3>আমার মাটি কার্ড</h3><p id="soilEmpty">এখনো সরকারি মাটি কার্ডের তথ্য দেওয়া হয়নি। কার্ড থাকলে নিচের বোতামে চাপ দিয়ে লিখুন।</p>
+        <table class="tbl" id="soilTbl" style="display:none"></table>
+      </div>
+      <div class="card"><h3>এখন কী করবেন</h3>
+        <table class="tbl"><tr><th>বিষয়</th><th>করণীয়</th></tr><tr><td>সেচ</td><td>পানি দেওয়ার আগে ২ ইঞ্চি নিচের মাটি হাত দিয়ে দেখুন।</td></tr><tr><td>সার</td><td>মাটি কার্ড বা পরীক্ষা অনুযায়ী সার দিন।</td></tr><tr><td>ল্যাব পরীক্ষা</td><td>সঠিক মাপের জন্য কৃষি অফিসে মাটি দেখান।</td></tr></table>
+      </div>
+      <button class="btn gr" onclick="openSoilForm()">মাটি কার্ডের তথ্য দিন</button>
+      <button class="btn gh" onclick="go('officer')">কৃষি কর্মকর্তাকে জিজ্ঞাসা করুন</button>
+    </div>
+  </section>
+
+  <!-- ===== 7 ALERTS ===== -->
+  <section class="view" id="alerts">
+    <div class="hdr sm"><img class="hdrfield" src="assets/header-field.jpg" alt=""><div class="row">
+      <button class="back" onclick="go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div><h1>এলাকার সতর্কতা</h1><small>শিবগঞ্জ, বগুড়া · এইমাত্র আপডেট হয়েছে</small></div>
+    </div></div>
+    <div class="body rise">
+      <button class="btn aud" onclick="speakText('সতর্কতা। করতোয়া এলাকায় আগামী ৪৮ ঘণ্টায় বন্যার পানির ভয় আছে, বীজ ও সার উঁচু জায়গায় তুলুন। আর আলুতে নাবী ধসা রোগের ভয় আছে, আজ আলু শস্য পরীক্ষা করুন।')"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/></svg>সব সতর্কতা শুনুন</button>
+      <div class="card al dg row"><div class="ic r"><svg class="i" viewBox="0 0 24 24"><path d="M2 16c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 20c3 0 3-2 6-2s3 2 6 2 3-2 6-2M12 3v8M8 7l4 4 4-4"/></svg></div><div class="sp"><span class="pill r">জরুরি · ৪৮ ঘণ্টা</span><h3 style="margin:6px 0 2px">করতোয়ায় পানির চাপ বাড়তে পারে</h3><p>বীজ ও সার উঁচু জায়গায় রাখুন। পাকা ফসল আগে কেটে নিন।</p></div></div>
+      <div class="card al wn row"><div class="ic y"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5"/></svg></div><div class="sp"><span class="pill y">সাবধান · ৩ দিন</span><h3 style="margin:6px 0 2px">আলুতে নাবী ধসা রোগের ভয়</h3><p>রাতে ঠান্ডা ও কুয়াশা থাকবে। আলু শস্যে দাগ বা লক্ষণ দেখলে ছবি তুলুন।</p><button class="btn gh" style="margin:10px 0 0;min-height:44px;font-size:15px" onclick="pickCrop('Potato');go('scan')"><svg class="i-sm" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 012-2h3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/><circle cx="12" cy="12" r="3"/></svg>আলুর ছবি তুলুন</button></div></div>
+      <div class="card al bl row"><div class="ic b"><svg class="i" viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 01-14 0c0-5 7-13 7-13z"/></svg></div><div class="sp"><span class="pill b">আগামী মৌসুম</span><h3 style="margin:6px 0 2px">লবণাক্ত এলাকার পরামর্শ</h3><p>উপকূলীয় এলাকায় শুধু যাচাইকৃত লবণ-সহনশীল জাতের পরামর্শ দেওয়া হয়।</p></div></div>
+      <div class="card"><h3>সঠিক তথ্যের নিয়ম</h3><p>এখানে শুধু সরকারি ও যাচাইকৃত আবহাওয়ার খবর দেখানো হয়, কোনো অনুমান করা খবর নয়।</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 8 CHAT ===== -->
+  <section class="view" id="chat">
+    <div class="hdr sm"><img class="hdrfield" src="assets/header-field.jpg" alt=""><div class="row">
+      <button class="back" onclick="go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="sp"><h1>সহজ প্রশ্ন-উত্তর</h1><small>বাংলায় লিখুন বা নিচের বোতামে চাপ দিন</small></div>
+    </div></div>
+    <div class="body" style="padding-bottom:196px">
+      <div class="card"><h3>বর্তমান ছবি</h3><p id="chatCtx"></p></div>
+      <div class="chat" id="chatList">
+        <div class="bub a bn">আসসালামু আলাইকুম রহিমা! আপনার তোলা শেষ ছবিটি আমি দেখেছি। নিচের যেকোনো বোতামে চাপ দিন বা লিখে জিজ্ঞাসা করুন।</div>
+        <div class="typing" id="typing"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="chatdock">
+      <div class="quick">
+        <button onclick="ask('এখন কী করব?')">এখন কী করব?</button>
+        <button onclick="ask('ওষুধের ডোজ বলবেন?')">ওষুধের ডোজ?</button>
+        <button onclick="ask('সেচ দেব কি?')">সেচ দেব কি?</button>
+        <button onclick="ask('কৃষি কর্মকর্তা')">কৃষি কর্মকর্তা</button>
+      </div>
+      <div class="inbar"><input id="chatIn" placeholder="এখানে বাংলায় লিখুন…" aria-label="বার্তা"><button class="send" onclick="ask()" aria-label="পাঠান"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+    </div>
+  </section>
+
+  <!-- ===== 9 OFFICER ===== -->
+  <section class="view" id="officer">
+    <div class="hdr sm"><img class="hdrfield" src="assets/header-field.jpg" alt=""><div class="row">
+      <button class="back" onclick="go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div><h1>কৃষি কর্মকর্তা</h1><small>সন্দেহ হলে বা রোগ বাড়লে সরাসরি সাহায্য নিন</small></div>
+    </div></div>
+    <div class="body rise">
+      <button class="btn gr" onclick="toast('১৬১২৩ নম্বরে কল করা হচ্ছে (ডেমো)')"><svg class="i" viewBox="0 0 24 24"><path d="M22 17v3a2 2 0 01-2 2A18 18 0 012 4a2 2 0 012-2h3l2 5-2 1a11 11 0 006 6l1-2 5 2z"/></svg>সরাসরি কল করুন: ১৬১২৩</button>
+      <div class="card row"><div class="av" style="background:var(--gl);color:var(--gd);border-color:var(--line)">অফিস</div><div class="sp"><h2>উপজেলা কৃষি অফিস</h2><p>শিবগঞ্জ, বগুড়া</p></div></div>
+      <div class="card"><h3>যে তথ্য পাঠানো হবে</h3><table class="tbl" id="caseTbl"></table></div>
+      <label class="chk"><input type="checkbox" id="consent" onchange="document.getElementById('shareBtn').disabled=!this.checked"><span><b style="display:block;font-size:15.5px">আমি আমার ছবি ও তথ্য পাঠাতে রাজি</b><span style="font-size:13.5px;color:var(--mu)">ছবি, ফসল, এলাকা ও আবহাওয়ার তথ্য শুধু এই কৃষি অফিসে যাবে।</span></span></label>
+      <button class="btn gr" id="shareBtn" disabled onclick="shareCase()">তথ্য পাঠান ও সাহায্য চান</button>
+      <div class="card" id="reqCard" style="display:none"><span class="pill">পাঠানো হয়েছে ✓</span><h3 style="margin-top:8px">আপনার অনুরোধ জমা হয়েছে</h3><p>নম্বর <b id="reqId"></b>। সাধারণত ১ কর্মদিবসের মধ্যে অফিস থেকে উত্তর বা এসএমএস পাবেন।</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 10 HISTORY ===== -->
+  <section class="view" id="history">
+    <div class="hdr sm"><img class="hdrfield" src="assets/header-field.jpg" alt=""><div class="row">
+      <button class="back" onclick="go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div><h1>আগের ছবিগুলো</h1><small>আপনার তোলা পুরোনো ছবি ও ফলাফল</small></div>
+    </div></div>
+    <div class="body rise" id="histBody"></div>
+  </section>
+
+  <!-- ===== 11 WEATHER FORECAST ===== -->
+  <section class="view" id="weather">
+    <div class="hdr sm"><img class="hdrfield" src="assets/header-field.jpg" alt=""><div class="row">
+      <button class="back" onclick="go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div><h1>আবহাওয়ার পূর্বাভাস</h1><small>শিবগঞ্জ, বগুড়া · ৭ দিনের খবর</small></div>
+    </div></div>
+    <div class="body rise">
+      <div style="display:flex;gap:7px;overflow-x:auto;margin-bottom:11px;scrollbar-width:none" id="wMoods">
+        <button class="pill" style="border:1.5px solid var(--g);cursor:pointer" onclick="setWeatherMood('sun')"><svg class="i-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>রোদ</button>
+        <button class="pill" style="border:1.5px solid var(--line);background:#fff;cursor:pointer" onclick="setWeatherMood('rain')"><svg class="i-sm" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1115.7 8h1.8a4.5 4.5 0 012.5 8.2M16 14v6M8 14v6M12 16v6"/></svg>বৃষ্টি</button>
+        <button class="pill" style="border:1.5px solid var(--line);background:#fff;cursor:pointer" onclick="setWeatherMood('storm')"><svg class="i-sm" viewBox="0 0 24 24"><path d="M6 16.3A7 7 0 1115.7 8h1.8a4.5 4.5 0 012.2 8.4M13 12l-3 5h4l-3 5"/></svg>ঝড়</button>
+        <button class="pill" style="border:1.5px solid var(--line);background:#fff;cursor:pointer" onclick="setWeatherMood('fog')"><svg class="i-sm" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1115.7 8h1.8a4.5 4.5 0 01.8 8.9M4 18h16M6 21h12"/></svg>কুয়াশা</button>
+      </div>
+      <div class="card row wcard" id="wHero" style="padding:18px">
+        <div class="sp">
+          <p style="font-size:14.5px;font-weight:600;color:var(--gd);display:flex;align-items:center;gap:5px"><svg class="i-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>শিবগঞ্জ, বগুড়া</p>
+          <b id="wHeroTemp" style="display:block;font-size:44px;line-height:1.05;margin:6px 0;color:var(--ink);font-variant-numeric:tabular-nums">২৭°<span style="font-size:22px;font-weight:600"> সে.</span></b>
+          <p style="font-size:14px;font-variant-numeric:tabular-nums">↑ ৩১° সে. &nbsp; ↓ ২২° সে.</p>
+        </div>
+        <div style="text-align:center">
+          <div id="wHeroIcon" style="width:72px;height:64px;margin:0 auto">
+            <svg viewBox="0 0 72 64" width="72" height="64">
+              <circle class="wglow" cx="38" cy="28" r="22" fill="#FDE08D" style="transform-box:fill-box;transform-origin:center"/>
+              <g class="wray" style="transform-box:fill-box;transform-origin:center"><circle cx="38" cy="28" r="11" fill="#F5B82E"/><g stroke="#F5B82E" stroke-width="3" stroke-linecap="round"><path d="M38 7v5M38 44v5M17 28h5M54 28h5M23 13l3.5 3.5M49.5 39.5l3.5 3.5M23 43l3.5-3.5M49.5 16.5l3.5-3.5"/></g></g>
+              <path class="wcloud" d="M14 50h30a9 9 0 002-18 12 12 0 00-23-2 8 8 0 00-9 20z" fill="#fff" stroke="#E2DEC9" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <p id="wHeroLbl" style="font-size:14px;font-weight:700;color:var(--ink);margin-top:2px">আংশিক মেঘলা</p>
+        </div>
+      </div>
+
+      <div class="card al dg row" style="padding:13px 16px">
+        <div class="sp"><b style="font-size:15.5px;color:#8E0A1B">ঝড়-বৃষ্টির ৩ নং সতর্কতা · আজ কীটনাশক দেবেন না</b></div>
+        <svg class="i" viewBox="0 0 24 24" style="color:var(--r)"><path d="M6 16.3A7 7 0 1115.7 8h1.8a4.5 4.5 0 012.2 8.4M13 12l-3 5h4l-3 5"/></svg>
+      </div>
+
+      <button class="btn aud" onclick="speakText('শিবগঞ্জে আজ ২৭ ডিগ্রি তাপমাত্রা, আংশিক মেঘলা আকাশ। বিকেল ৫টার পর বৃষ্টির সম্ভাবনা আছে, তাই আজ জমিতে কীটনাশক বা সার দেবেন না।')"><svg class="i" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7"/></svg>আবহাওয়া মুখে শুনুন</button>
+
+      <div class="card" style="padding:14px 10px">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:4px;font-variant-numeric:tabular-nums">
+          <div><p style="font-size:13px">২টা</p><svg class="i" style="margin:6px auto;display:block;color:#D98B07" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg><b style="font-size:16px">২৮°</b></div>
+          <div><p style="font-size:13px">৩টা</p><svg class="i" style="margin:6px auto;display:block;color:#D98B07" viewBox="0 0 24 24"><path d="M12 2v2M4.9 4.9l1.4 1.4M20 12h2M19.1 4.9l-1.4 1.4M15.9 10A4 4 0 108 11M13 22H7a4 4 0 010-8 5 5 0 019.6 1.5A3.5 3.5 0 0113 22z"/></svg><b style="font-size:16px">২৭°</b></div>
+          <div><p style="font-size:13px">৪টা</p><svg class="i" style="margin:6px auto;display:block;color:var(--mu)" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 116.7-9h1.8a4.5 4.5 0 110 9z"/></svg><b style="font-size:16px">২৬°</b></div>
+          <div><p style="font-size:13px">৫টা</p><svg class="i" style="margin:6px auto;display:block;color:var(--b)" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1115.7 8h1.8a4.5 4.5 0 012.5 8.2M8 19v2M12 17v4M16 19v2"/></svg><b style="font-size:16px">২৪°</b></div>
+          <div><p style="font-size:13px">৬টা</p><svg class="i" style="margin:6px auto;display:block;color:var(--b)" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1115.7 8h1.8a4.5 4.5 0 012.5 8.2M8 15v6M12 17v4M16 15v6"/></svg><b style="font-size:16px">২৩°</b></div>
+        </div>
+      </div>
+
+      <h3 style="margin:6px 2px 10px">বিস্তারিত</h3>
+      <div class="g2">
+        <div class="card row" style="margin:0;padding:14px"><div class="ic b"><svg class="i" viewBox="0 0 24 24"><path d="M12 2s7 8 7 13a7 7 0 01-14 0c0-5 7-13 7-13z"/></svg></div><div><b style="font-size:18px;display:block">৮২%</b><p style="font-size:13px">আর্দ্রতা</p></div></div>
+        <div class="card row" style="margin:0;padding:14px"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 8h13a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h9"/></svg></div><div><b style="font-size:17px;display:block">১২ কিমি/ঘ</b><p style="font-size:13px">বাতাস</p></div></div>
+      </div>
+
+      <div class="card">
+        <p style="font-size:14px;font-weight:700;margin-bottom:8px">৭ দিনের পূর্বাভাস</p>
+        <table class="tbl">
+          <tr><td><span class="row" style="gap:8px"><svg class="i-sm" style="color:#D98B07" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>সোমবার</span></td><td style="text-align:right;font-weight:700">৩১° / ২২°</td></tr>
+          <tr><td><span class="row" style="gap:8px"><svg class="i-sm" style="color:#D98B07" viewBox="0 0 24 24"><path d="M13 22H7a4 4 0 010-8 5 5 0 019.6 1.5A3.5 3.5 0 0113 22z"/></svg>মঙ্গলবার</span></td><td style="text-align:right;font-weight:700">৩০° / ২৩°</td></tr>
+          <tr><td><span class="row" style="gap:8px"><svg class="i-sm" style="color:var(--mu)" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 116.7-9h1.8a4.5 4.5 0 110 9z"/></svg>বুধবার</span></td><td style="text-align:right;font-weight:700">২৮° / ২১°</td></tr>
+          <tr><td><span class="row" style="gap:8px"><svg class="i-sm" style="color:var(--b)" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1115.7 8h1.8a4.5 4.5 0 012.5 8.2M8 19v2M16 19v2"/></svg>বৃহস্পতিবার</span></td><td style="text-align:right;font-weight:700">২৬° / ২০°</td></tr>
+          <tr><td><span class="row" style="gap:8px"><svg class="i-sm" style="color:var(--b)" viewBox="0 0 24 24"><path d="M4 14.9A7 7 0 1115.7 8h1.8a4.5 4.5 0 012.5 8.2M12 19v2"/></svg>শুক্রবার</span></td><td style="text-align:right;font-weight:700">২৭° / ২১°</td></tr>
+          <tr><td><span class="row" style="gap:8px"><svg class="i-sm" style="color:#D98B07" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>শনিবার</span></td><td style="text-align:right;font-weight:700">৩১° / ২২°</td></tr>
+          <tr><td><span class="row" style="gap:8px"><svg class="i-sm" style="color:#D98B07" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>রবিবার</span></td><td style="text-align:right;font-weight:700">৩২° / ২৩°</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DRAWER ===== -->
+  <div class="ov" id="ov" onclick="closeAll()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="dhead"><img class="hdrfield" src="assets/header-field.jpg" alt=""><div class="row"><div class="av">রহিমা</div><div class="sp"><b style="font-size:18px">রহিমা খাতুন</b><p style="color:#E8FFF1;font-size:13.5px">কৃষক · ৩টি জমি · বগুড়া</p></div></div>
+      <div class="row" style="margin-top:14px;gap:8px">
+        <button class="pill w" style="border:0;cursor:pointer" onclick="setLang('bn')">বাংলা</button>
+        <button class="pill w" style="border:0;cursor:pointer" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    <ul>
+      <li onclick="closeAll();go('home')"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>মূল পাতা</li>
+      <li onclick="closeAll();go('history')"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>আগের ছবিগুলো</li>
+      <li onclick="closeAll();go('soil')"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5zM3 12l9 5 9-5"/></svg>আমার মাটি কার্ড</li>
+      <li onclick="closeAll();openDealers()"><svg class="i" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg>বিশ্বস্ত দোকান</li>
+      <li onclick="closeAll();go('officer')"><svg class="i" viewBox="0 0 24 24"><path d="M22 17v3a2 2 0 01-2 2A18 18 0 012 4a2 2 0 012-2h3l2 5-2 1a11 11 0 006 6l1-2 5 2z"/></svg>কৃষি হেল্পলাইন ১৬১২৩</li>
+      <li onclick="closeAll();openHowTo()"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17h0"/></svg>অ্যাপ ব্যবহারের নিয়ম</li>
+      <li onclick="closeAll();toast('লগ-আউট হয়েছে (ডেমো)');setTimeout(()=>go('intro'),500)"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></svg>বের হয়ে যান</li>
+    </ul>
+  </aside>
+
+  <!-- ===== BOTTOM SHEET ===== -->
+  <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav hide" id="nav">
+    <div class="navbg" aria-hidden="true"><img src="assets/header-field.jpg" alt=""></div>
+    <button data-nav="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>মূল পাতা</button>
+    <button data-nav="soil"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>মাটি</button>
+    <button class="fab" data-nav="scan" aria-label="ছবি তুলুন"><svg class="i" viewBox="0 0 24 24"><path d="M3 8V5h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button data-nav="alerts"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>সতর্কতা</button>
+    <button data-nav="chat"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/></svg>প্রশ্ন</button>
+  </nav>
+
+  <div class="toast" id="toast"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7CF0AE" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg><span id="toastText"></span></div>
+</div></main>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const bnNum=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const PAGES=[["intro","Intro animation"],["home","মূল পাতা (Home)"],["weather","আবহাওয়া (Weather)"],["scan","ছবি তুলুন (Scan)"],["router","ছবি যাচাই (Check)"],["crop","ফসলের ফলাফল"],["soil","মাটির ফলাফল"],["alerts","আবহাওয়া সতর্কতা"],["chat","প্রশ্ন-উত্তর (Chat)"],["officer","কৃষি কর্মকর্তা"],["history","আগের ছবিগুলো"]];
+const NO_NAV=["intro","scan"];
+const CROP_BN={Rice:"ধান",Potato:"আলু",Tomato:"টমেটো",Maize:"ভুট্টা",Jute:"পাট",Soil:"মাটি"};
+const CROPS={
+  Rice:{t:"সম্ভবত ধানের ব্লাস্ট রোগ",bn:"ধানের ব্লাস্ট রোগ · নিশ্চিত নয়",conf:78,risk:"মাঝারি ঝুঁকি",rc:"y",ev:"পাতায় মাঝখানে ধূসর ও চারপাশে বাদামী চোখা দাগ দেখা যাচ্ছে। ভেজা আবহাওয়ায় এই রোগ দ্রুত বাড়ে।",act:"৩-৫ দিনের মধ্যে",move:"জমি ঘুরে দেখুন ও কৃষি পরামর্শ মানুন",src:"ব্রি (BRRI) ধান চাষ গাইড",stage:"বাড়ন্ত অবস্থা"},
+  Potato:{t:"সম্ভবত আলুর নাবী ধসা রোগ",bn:"আলুর নাবী ধসা · জরুরি",conf:94,risk:"বেশি ঝুঁকি",rc:"r",ev:"পাতার আগায় কালো ও পানি-ভেজা দাগ দেখা যাচ্ছে। আগামী ৩ রাত ঠান্ডা ও কুয়াশা থাকবে, তাই রোগ দ্রুত ছড়াতে পারে।",act:"১-২ দিনের মধ্যে",move:"আজই ব্যবস্থা নিন, বাড়লে কর্মকর্তাকে কল করুন",src:"কৃষি সম্প্রসারণ ও বারি (BARI) গাইড",stage:"আলু বসার সময়"},
+  Tomato:{t:"সম্ভবত টমেটোর আগাম ধসা",bn:"টমেটোর আগাম ধসা · নিশ্চিত নয়",conf:82,risk:"মাঝারি ঝুঁকি",rc:"y",ev:"নিচের পুরোনো পাতায় গোল গোল বাদামী দাগ দেখা যাচ্ছে।",act:"৩-৫ দিনের মধ্যে",move:"নিচের নষ্ট পাতা তুলে ফেলুন",src:"বারি (BARI) টমেটো গাইড",stage:"ফুল আসার সময়"},
+  Maize:{t:"স্পষ্ট নয় · পাতায় দাগ হতে পারে",bn:"ছবি স্পষ্ট নয় · আবার তুলুন",conf:61,risk:"ছবি অস্পষ্ট",rc:"r",ev:"পাতায় লম্বাটে ধূসর দাগ মনে হচ্ছে, কিন্তু ছবিটি একটু ঝাপসা ও ছায়া পড়েছে।",act:"আবার ছবি তুলুন",move:"ভালো আলোতে একটি পরিষ্কার ছবি তুলুন",src:"বারি (BARI) ভুট্টা গাইড (অস্পষ্ট মিল)",stage:"হাঁটু সমান গাছ"},
+  Jute:{t:"স্পষ্ট নয় · গোড়া পচা হতে পারে",bn:"ছবি স্পষ্ট নয় · কর্মকর্তাকে দেখান",conf:58,risk:"ছবি অস্পষ্ট",rc:"r",ev:"গাছের গোড়ার দিকে কালো দাগ মনে হচ্ছে, তবে ছবি থেকে পুরোপুরি বোঝা যাচ্ছে না।",act:"আবার ছবি তুলুন",move:"সম্ভব হলে কৃষি কর্মকর্তাকে জমি দেখান",src:"বিজেআরআই (BJRI) পাট গাইড (অস্পষ্ট মিল)",stage:"বাড়ন্ত অবস্থা"}
+};
+let scanCrop="Rice",last=CROPS.Rice,introTimer=null,toastTimer=null,soil=null,lang="bn";
+let history=[
+  {crop:"Potato",t:"সম্ভবত আলুর নাবী ধসা রোগ",conf:94,when:"২ দিন আগে"},
+  {crop:"Rice",t:"সম্ভবত ধানের ব্লাস্ট রোগ",conf:78,when:"গত সপ্তাহে"},
+  {crop:"Soil",t:"ওপরের মাটি শুকনো ও ফাটা",conf:null,when:"২ সপ্তাহ আগে"}
+];
+const $=id=>document.getElementById(id);
+
+/* ---------- editor ---------- */
+PAGES.forEach(([id,label],i)=>{
+  const b=document.createElement("button");b.dataset.id=id;
+  b.innerHTML=`<span class="n">${i+1}</span><span>${label}</span>`;
+  b.onclick=()=>go(id);$("plist").appendChild(b);
+});
+
+/* ---------- navigation ---------- */
+const NAV_ORDER=["home","soil","scan","alerts","chat"];
+let curView="intro";
+function go(id,forcedDir){
+  closeAll();clearTimeout(introTimer);
+  const prev=$(curView),v=$(id);if(!v)return;
+  let dir=forcedDir;
+  if(!dir){
+    const oi=NAV_ORDER.indexOf(curView),ni=NAV_ORDER.indexOf(id);
+    if(oi!==-1&&ni!==-1)dir=ni<oi?"left":"right";
+    else if(id==="home"||(curView==="crop"&&id==="router")||(curView==="router"&&id==="scan"))dir="left";
+    else dir="right";
+  }
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active","from-left","out-left","out-right"));
+  if(prev&&prev!==v)prev.classList.add(dir==="left"?"out-right":"out-left");
+  if(dir==="left"){
+    v.style.transition="none";v.classList.add("from-left");void v.offsetWidth;v.style.transition="";
+  }else{
+    v.style.transition="none";v.classList.remove("from-left");void v.offsetWidth;v.style.transition="";
+  }
+  v.classList.add("active");v.scrollTop=0;curView=id;
+  $("nav").classList.toggle("hide",NO_NAV.includes(id));
+  document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("on",b.dataset.nav===id));
+  document.querySelectorAll("#plist button").forEach(b=>b.classList.toggle("cur",b.dataset.id===id));
+  if(id==="intro"){
+    v.classList.remove("playing");void v.offsetWidth;v.classList.add("playing");
+    introTimer=setTimeout(()=>go("home"),11600);
+  }else{$("intro").classList.remove("playing")}
+  if(id==="scan"){const u=$("uploadedPhoto");if(u)u.style.display="none";$("leafSvg").style.display=scanCrop==="Soil"?"none":"block";$("soilSvg").style.display=scanCrop==="Soil"?"block":"none"}
+  if(id==="crop")fillCrop();
+  if(id==="chat")$("chatCtx").textContent=`${last.t} · ${CROP_BN[scanCrop]||scanCrop} · শিবগঞ্জ · ${last.conf?bnNum(last.conf)+"% সম্ভাবনা":"মাটি দেখা"}`;
+  if(id==="officer")fillCase();
+  if(id==="history")renderHistory();
+  document.querySelectorAll(".prog i[data-w]").forEach(b=>{b.style.width="0";setTimeout(()=>b.style.width=b.dataset.w,180)});
+}
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>go(b.dataset.nav));
+
+/* ---------- scan ---------- */
+function pickCrop(c){
+  scanCrop=c;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.c===c));
+  const soilMode=c==="Soil";
+  $("leafSvg").style.display=soilMode?"none":"block";
+  $("soilSvg").style.display=soilMode?"block":"none";
+  $("scanTip").textContent=soilMode?"২ হাত দূর থেকে মাটির পরিষ্কার ছবি তুলুন · ছায়া যেন না পড়ে":"ভালো আলোতে · আক্রান্ত শস্য · ১ হাত দূর থেকে";
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>pickCrop(b.dataset.c));
+
+function handlePhotoUpload(e){
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=$("uploadedPhoto");
+    img.src=r.result;img.style.display="block";
+    $("leafSvg").style.display="none";$("soilSvg").style.display="none";
+    toast("ডিভাইস থেকে ছবি নেওয়া হয়েছে");
+    setTimeout(analyse,550);
+  };
+  r.readAsDataURL(file);
+  e.target.value="";
+}
+
+function analyse(){
+  const steps=[["ছবি ভালো কি না দেখা হচ্ছে…","একটু অপেক্ষা করুন"],["সমস্যার ধরন খোঁজা হচ্ছে…","ফসলের রোগ মেলানো হচ্ছে"],["আবহাওয়া ও পরামর্শ যোগ হচ্ছে…","সঠিক তথ্য তৈরি হচ্ছে"]];
+  $("anl").classList.add("show");
+  steps.forEach((s,i)=>setTimeout(()=>{$("anlText").textContent=s[0];$("anlBn").textContent=s[1]},i*750));
+  setTimeout(()=>{$("anl").classList.remove("show");fillRouter();go("router")},2350);
+}
+
+function fillRouter(){
+  const soilMode=scanCrop==="Soil";
+  const cropName=CROP_BN[scanCrop]||scanCrop;
+  if(soilMode){
+    last={t:"ওপরের মাটি শুকনো ও ফাটা",conf:null};
+    $("rPill").textContent="মাটির ছবি";$("rTitle").textContent="মাটির প্রাথমিক অবস্থা পাওয়া গেছে";
+    $("rDesc").textContent="ছবিতে শুকনো ও ফাটা মাটি দেখা যাচ্ছে। তবে সার মাপতে মাটি কার্ড বা পরীক্ষা লাগবে।";
+    $("rCtx").textContent="শিবগঞ্জ · গত ৭ দিন বৃষ্টি হয়নি।";
+    $("rSrc").textContent="সরকারি মৃত্তিকা সম্পদ (SRDI) গাইড।";
+    $("rBtn").textContent="মাটির ফলাফল দেখুন →";
+    history.unshift({crop:"Soil",t:"ওপরের মাটি শুকনো ও ফাটা",conf:null,when:"এইমাত্র"});
+  }else{
+    last=CROPS[scanCrop];
+    $("rPill").textContent=cropName+"-এর ছবি";
+    $("rTitle").textContent=last.conf<70?"ছবিটি একটু অস্পষ্ট":"শস্যের সমস্যা পাওয়া গেছে";
+    $("rDesc").textContent=`আপনার ${cropName} শস্যে রোগের লক্ষণ দেখা গেছে। নিচে সম্ভাব্য রোগ ও করণীয় দেওয়া হলো।`;
+    $("rCtx").textContent=`${cropName} (${last.stage}) · শিবগঞ্জ · এইমাত্র পাওয়া আবহাওয়া।`;
+    $("rSrc").textContent=last.src+"।";
+    $("rBtn").textContent="ফলাফল দেখুন →";
+    history.unshift({crop:scanCrop,t:last.t,conf:last.conf,when:"এইমাত্র"});
+  }
+  $("histCount").textContent=bnNum(history.length)+"টি ছবি জমা আছে";
+}
+
+function fillCrop(){
+  const d=scanCrop==="Soil"?CROPS.Rice:last;
+  const cropName=CROP_BN[scanCrop==="Soil"?"Rice":scanCrop];
+  $("cTitle").textContent=d.t;$("cBn").textContent=d.bn;$("cCrop").textContent=cropName;
+  $("cRisk").textContent=d.risk;$("cRisk").className="pill "+d.rc;
+  $("cEv").textContent=d.ev;$("cConf").textContent=bnNum(d.conf)+"%";
+  $("cConfLbl").textContent=d.conf<70?"ছবি স্পষ্ট নয় (সম্ভাবনা কম)":"মিল পাওয়ার সম্ভাবনা";
+  $("cConf").style.color=d.conf<70?"var(--r)":"var(--g)";
+  $("cBar").dataset.w=d.conf+"%";$("cBar").style.background=d.conf<70?"var(--r)":"var(--g)";
+  $("cLow").style.display=d.conf<70?"block":"none";
+  $("cAct").textContent=d.act;$("cMove").textContent=d.move;
+}
+
+/* ---------- officer ---------- */
+function fillCase(){
+  const isSoil=scanCrop==="Soil";
+  const cropName=isSoil?"মাটি":(CROP_BN[scanCrop]||scanCrop);
+  $("caseTbl").innerHTML=`<tr><td>ফসল</td><td>${cropName}</td></tr><tr><td>সম্ভাব্য সমস্যা</td><td>${last.t}</td></tr><tr><td>নিশ্চয়তা</td><td>${last.conf?bnNum(last.conf)+"% (সম্ভাব্য)":"শুধু ছবি দেখা"}</td></tr><tr><td>এলাকা</td><td>শিবগঞ্জ, বগুড়া</td></tr><tr><td>আবহাওয়া</td><td>২৭° সে., ভেজা বাতাস ৮২%</td></tr>`;
+  $("consent").checked=false;$("shareBtn").disabled=true;$("reqCard").style.display="none";
+}
+function shareCase(){
+  $("reqId").textContent="CH-"+bnNum(Math.floor(10000+Math.random()*89999));
+  $("reqCard").style.display="block";$("shareBtn").disabled=true;
+  toast("আপনার সম্মতিতে তথ্য পাঠানো হয়েছে");
+}
+
+/* ---------- history ---------- */
+function renderHistory(){
+  $("histBody").innerHTML=`<div class="card dk"><span class="pill w">এই মৌসুম</span><h2 style="margin:8px 0 2px">${bnNum(history.length)}টি ছবি জমা আছে</h2><p>আগের ফলাফল দেখতে যেকোনোটিতে চাপ দিন।</p></div>`+
+  history.map((h,i)=>`<div class="hitem" onclick="openHist(${i})"><div class="ic ${h.crop==="Soil"?"":(h.conf&&h.conf<70?"r":"y")}"><svg class="i" viewBox="0 0 24 24">${h.crop==="Soil"?'<path d="M12 2l9 5-9 5-9-5zM3 12l9 5 9-5"/>':'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/>'}</svg></div><div class="sp"><b style="font-size:15.5px;display:block">${h.t}</b><p style="font-size:13.5px">${CROP_BN[h.crop]||h.crop} · ${h.when}${h.conf?" · "+bnNum(h.conf)+"%":""}</p></div><svg class="i" viewBox="0 0 24 24" style="color:var(--mu)"><path d="M9 18l6-6-6-6"/></svg></div>`).join("");
+}
+function openHist(i){
+  const h=history[i];
+  if(h.crop==="Soil"){scanCrop="Soil";last={t:h.t,conf:null};go("soil")}
+  else{pickCrop(h.crop);last=CROPS[h.crop];go("crop")}
+}
+
+/* ---------- soil form ---------- */
+function openSoilForm(){
+  const opt=a=>a.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+  sheet(`<h2>মাটি কার্ডের তথ্য লিখুন</h2><p style="margin:4px 0 14px">আপনার সরকারি মাটি কার্ডে লেখা মানগুলো বসান।</p>
+  <div class="field"><label>মাটির অম্লতা (pH)</label><input id="fPh" type="number" step="0.1" min="3" max="10" value="5.6"></div>
+  <div class="split"><div class="field"><label>নাইট্রোজেন (ইউরিয়া)</label><select id="fN">${opt([["কম","কম"],["মাঝারি","মাঝারি"],["ভালো","ভালো"]])}</select></div><div class="field"><label>ফসফরাস (টিএসপি)</label><select id="fP">${opt([["মাঝারি","মাঝারি"],["কম","কম"],["ভালো","ভালো"]])}</select></div></div>
+  <div class="split"><div class="field"><label>পটাশিয়াম (এমওপি)</label><select id="fK">${opt([["কম","কম"],["মাঝারি","মাঝারি"],["ভালো","ভালো"]])}</select></div><div class="field"><label>জৈব পদার্থ %</label><input id="fOm" type="number" step="0.1" value="1.4"></div></div>
+  <button class="btn gr" onclick="saveSoil()">মাটি কার্ড জমা রাখুন</button>`);
+}
+function saveSoil(){
+  soil={ph:$("fPh").value,n:$("fN").value,p:$("fP").value,k:$("fK").value,om:$("fOm").value};
+  $("soilEmpty").textContent="মাটি কার্ডের তথ্য জমা হয়েছে। সঠিক সারের মাপের জন্য কৃষি কর্মকর্তার সাথে কথা বলুন।";
+  $("soilTbl").style.display="table";
+  $("soilTbl").innerHTML=`<tr><th>বিষয়</th><th>মান</th><th>অবস্থা</th></tr><tr><td>pH</td><td>${bnNum(soil.ph)}</td><td>${soil.ph<5.5?"বেশি অম্লীয়":soil.ph<6.5?"হালকা অম্লীয়":soil.ph<=7.5?"স্বাভাবিক":"ক্ষারীয়"}</td></tr><tr><td>ইউরিয়া (N)</td><td>${soil.n}</td><td>${soil.n==="কম"?"সার দরকার":"ঠিক আছে"}</td></tr><tr><td>টিএসপি (P)</td><td>${soil.p}</td><td>${soil.p==="কম"?"সার দরকার":"ঠিক আছে"}</td></tr><tr><td>এমওপি (K)</td><td>${soil.k}</td><td>${soil.k==="কম"?"সার দরকার":"ঠিক আছে"}</td></tr><tr><td>জৈব পদার্থ</td><td>${bnNum(soil.om)}%</td><td>${soil.om<2?"কম (জৈব সার দিন)":"ভালো"}</td></tr>`;
+  closeAll();toast("মাটি কার্ড জমা হয়েছে");
+}
+
+/* ---------- library, dealers, how-to ---------- */
+function openLibrary(){
+  const lib=[["Rice","ধান","ব্লাস্ট, পাতাপোড়া, বাদামী দাগ"],["Potato","আলু","নাবী ধসা, আগাম ধসা, দাদ"],["Tomato","টমেটো","আগাম ধসা, পাতা কোঁকড়ানো"],["Maize","ভুট্টা","পাতা ঝলসানো, ফল আর্মিওয়ার্ম"],["Jute","পাট","কাণ্ড পচা, অ্যানথ্রাকনোজ"]];
+  sheet(`<h2>ফসলের রোগ ও পোকা</h2><p style="margin:4px 0 14px">ছবি তুলতে যেকোনো ফসলের ওপর চাপ দিন।</p>`+lib.map(([c,bn,d])=>`<div class="hitem" onclick="closeAll();pickCrop('${c}');go('scan')"><div class="ic r"><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7"/></svg></div><div class="sp"><b style="font-size:16px;display:block">${bn}</b><p style="font-size:14px">${d}</p></div></div>`).join(""));
+}
+function openDealers(){
+  sheet(`<h2>বিশ্বস্ত বীজ ও সারের দোকান</h2><p style="margin:4px 0 14px">নমুনা তালিকা (আসল অ্যাপে সরকারি অনুমোদিত দোকান দেখাবে)।</p>`+[["শিবগঞ্জ কৃষি ভান্ডার","১.২ কিমি দূরে"],["মহাস্থান বীজ ও সার ঘর","৩.৪ কিমি দূরে"],["বগুড়া এগ্রো সেন্টার","৪.৮ কিমি দূরে"]].map(([n,d])=>`<div class="hitem" onclick="toast('দোকানে কল করা হচ্ছে (ডেমো)')"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg></div><div class="sp"><b style="font-size:16px;display:block">${n}</b><p style="font-size:14px">${d}</p></div></div>`).join(""));
+}
+function openHowTo(){
+  sheet(`<h2>কীভাবে অ্যাপ ব্যবহার করবেন</h2><p style="margin:4px 0 14px">খুব সহজ ৩টি ধাপ:</p>
+  <div class="step"><div class="num">১</div><div><b>লাল বোতামে চাপ দিন</b><small>আপনার ফসল বা মাটি বেছে নিন।</small></div></div>
+  <div class="step"><div class="num">২</div><div><b>পরিষ্কার একটি ছবি তুলুন</b><small>ভালো আলোতে ১ হাত দূর থেকে ছবি তুলুন।</small></div></div>
+  <div class="step"><div class="num">৩</div><div><b>পড়ুন অথবা মুখে শুনুন</b><small>বুঝতে অসুবিধা হলে 🔊 বোতামে চাপ দিয়ে শুনুন বা ১৬১২৩-এ কল করুন।</small></div></div>`);
+}
+
+/* ---------- chat ---------- */
+function ask(q){
+  const inp=$("chatIn");const text=(q||inp.value).trim();if(!text)return;inp.value="";
+  const list=$("chatList"),typing=$("typing");
+  const f=document.createElement("div");f.className="bub f bn";f.textContent=text;list.insertBefore(f,typing);
+  typing.classList.add("show");scrollChat();
+  setTimeout(()=>{
+    typing.classList.remove("show");
+    const ans=reply(text);
+    const a=document.createElement("div");a.className="bub a bn";a.textContent=ans;list.insertBefore(a,typing);scrollChat();
+    if($("voiceSw").classList.contains("on"))speakText(ans,true);
+  },900);
+}
+function reply(t){
+  const issue=last.t||"সমস্যা";
+  if(/ডোজ|ওষুধ|কীটনাশক|dose|spray/i.test(t))return "অনুমোদিত সূত্র ছাড়া আমি কোনো ওষুধের নাম বা মাপ বলব না। সঠিক ওষুধ জানতে ১৬১২৩ নম্বরে বা কৃষি কর্মকর্তার সাথে কথা বলুন।";
+  if(/সেচ|পানি|water|irrigat/i.test(t))return "গত ৭ দিনে তেমন বৃষ্টি হয়নি। পানি দেওয়ার আগে মাটির ২ ইঞ্চি নিচে আঙুল দিয়ে দেখুন—ভিজা থাকলে আজ সেচ লাগবে না।";
+  if(/কর্মকর্তা|officer|অফিস/i.test(t)){setTimeout(()=>go("officer"),1400);return "ঠিক আছে, আপনাকে উপজেলা কৃষি অফিসের পাতায় নিয়ে যাচ্ছি। আপনার সম্মতি ছাড়া কিছু পাঠানো হবে না।";}
+  if(/কী করব|what|করণীয়/i.test(t))return `এটি ${issue} হতে পারে, তবে নিশ্চিত নয়। জমির ১০টি গাছ দেখুন, বেশি নষ্ট অংশ সরিয়ে ফেলুন, আর রোগ বাড়লে কৃষি কর্মকর্তাকে জানান।`;
+  return "বুঝেছি। আরও ভালোভাবে বুঝতে একটি পরিষ্কার ছবি তুলে দিন, অথবা নিচের বোতামে চাপ দিয়ে প্রশ্ন করুন।";
+}
+function scrollChat(){const v=$("chat");v.scrollTop=v.scrollHeight}
+$("chatIn").addEventListener("keydown",e=>{if(e.key==="Enter")ask()});
+
+/* ---------- voice, language ---------- */
+function toggleVoice(){const s=$("voiceSw");s.classList.toggle("on");toast(s.classList.contains("on")?"বাংলা ভয়েস চালু হয়েছে":"বাংলা ভয়েস বন্ধ হয়েছে")}
+function speakText(msg,silentToast){
+  if(!$("voiceSw").classList.contains("on")){if(!silentToast)toast("আগে মূল পাতা থেকে ভয়েস চালু করুন");return}
+  if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(msg);u.lang="bn-BD";u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);if(!silentToast)toast("বাংলায় পড়ে শোনানো হচ্ছে")}
+  else if(!silentToast)toast("এই ব্রাউজারে অডিও সমর্থিত নয়");
+}
+function speak(){
+  const msg=`${last.bn||"সম্ভাব্য রোগ"}। ${last.ev||""} ${last.move||"মাঠের গাছগুলো পরীক্ষা করুন এবং প্রয়োজনে কৃষি কর্মকর্তার সাথে যোগাযোগ করুন।"}`;
+  speakText(msg,false);
+}
+function setLang(l){lang=l;$("greet").textContent=l==="bn"?"আসসালামু আলাইকুম, রহিমা":"Hi, Rahima";toast(l==="bn"?"ভাষা: সহজ বাংলা":"Language: English")}
+
+/* ---------- overlays ---------- */
+function sheet(html){$("sheetBody").innerHTML=html;$("ov").classList.add("show");$("sheet").classList.add("show")}
+function openDrawer(){$("ov").classList.add("show");$("drawer").classList.add("show")}
+function closeAll(){["ov","drawer","sheet"].forEach(i=>$(i).classList.remove("show"))}
+function toast(m){$("toastText").textContent=m;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2400)}
+
+/* ---------- weather mood ---------- */
+const W_MOODS={
+  sun:{cls:"",temp:"২৭° সে.",heroTemp:'২৭°<span style="font-size:22px;font-weight:600"> সে.</span>',lbl:"রোদ ও হালকা মেঘ",desc:'রোদ আছে · বাতাস ভেজা (৮২%) · রোগের ঝুঁকি <b style="color:#9A6700">মাঝারি</b>',svg:'<svg viewBox="0 0 72 64" width="72" height="64"><circle class="wglow" cx="38" cy="28" r="22" fill="#FDE08D" style="transform-box:fill-box;transform-origin:center"/><g class="wray" style="transform-box:fill-box;transform-origin:center"><circle cx="38" cy="28" r="11" fill="#F5B82E"/><g stroke="#F5B82E" stroke-width="3" stroke-linecap="round"><path d="M38 7v5M38 44v5M17 28h5M54 28h5M23 13l3.5 3.5M49.5 39.5l3.5 3.5M23 43l3.5-3.5M49.5 16.5l3.5-3.5"/></g></g><path class="wcloud" d="M14 50h30a9 9 0 002-18 12 12 0 00-23-2 8 8 0 00-9 20z" fill="#fff" stroke="#E2DEC9" stroke-width="1.5"/></svg>'},
+  rain:{cls:"rain",temp:"২৩° সে.",heroTemp:'২৩°<span style="font-size:22px;font-weight:600"> সে.</span>',lbl:"বৃষ্টি হচ্ছে",desc:'হালকা বৃষ্টি · বাতাস ভেজা (৯২%) · <b style="color:#18457D">আজ সার দেবেন না</b>',svg:'<svg viewBox="0 0 72 64" width="72" height="64"><path class="wcloud" d="M16 38h38a10 10 0 002-20 14 14 0 00-27-3 9 9 0 00-13 23z" fill="#A9CBE0" stroke="#7AA8C7" stroke-width="1.5"/><g class="wrain" stroke="#2F6FC0" stroke-width="2.6" stroke-linecap="round"><line x1="22" y1="42" x2="19" y2="52"/><line x1="32" y1="42" x2="29" y2="52"/><line x1="42" y1="42" x2="39" y2="52"/><line x1="50" y1="42" x2="47" y2="52"/></g></svg>'},
+  storm:{cls:"storm",temp:"২১° সে.",heroTemp:'২১°<span style="font-size:22px;font-weight:600"> সে.</span>',lbl:"ঝড়ো হাওয়া ও বৃষ্টি",desc:'বজ্রসহ বৃষ্টি · <b style="color:#8E0A1B">মাঠে যাওয়া নিরাপদ নয়</b>',svg:'<svg viewBox="0 0 72 64" width="72" height="64"><path class="wcloud" d="M15 36h40a10 10 0 002-20 14 14 0 00-27-3 9 9 0 00-15 23z" fill="#7D8FA8" stroke="#5B6D87" stroke-width="1.5"/><polygon class="wbolt" points="38,34 30,47 36,47 32,58 44,43 38,43" fill="#F5B82E"/></svg>'},
+  fog:{cls:"fog",temp:"১৮° সে.",heroTemp:'১৮°<span style="font-size:22px;font-weight:600"> সে.</span>',lbl:"ঘন কুয়াশা",desc:'ঠান্ডা ও কুয়াশা · <b style="color:#9A6700">আলুর নাবী ধসার ভয়</b>',svg:'<svg viewBox="0 0 72 64" width="72" height="64"><circle cx="36" cy="24" r="12" fill="#F5D06B" opacity=".7"/><g class="wmist" stroke="#8FA89B" stroke-width="4" stroke-linecap="round"><line x1="14" y1="34" x2="56" y2="34"/><line x1="20" y1="43" x2="60" y2="43"/><line x1="12" y1="52" x2="50" y2="52"/></g></svg>'}
+};
+function setWeatherMood(m){
+  const d=W_MOODS[m];if(!d)return;
+  $("wCard").className="card row wcard "+d.cls;
+  $("wHero").className="card row wcard "+d.cls;
+  $("wTemp").textContent=d.temp;$("wDesc").innerHTML=d.desc;
+  $("wHeroTemp").innerHTML=d.heroTemp;$("wHeroLbl").textContent=d.lbl;
+  $("wIcon").innerHTML=d.svg;$("wHeroIcon").innerHTML=d.svg;
+  document.querySelectorAll("#wMoods button").forEach((b,i)=>{
+    const on=["sun","rain","storm","fog"][i]===m;
+    b.style.borderColor=on?"var(--g)":"var(--line)";
+    b.style.background=on?"var(--gl)":"#fff";
+  });
+}
+
+/* ---------- clock ---------- */
+function tick(){const d=new Date();$("clock").textContent=bnNum(d.getHours())+":"+bnNum(String(d.getMinutes()).padStart(2,"0"))}
+tick();setInterval(tick,30000);
+
+go("intro");
+</script>
+</body>
+</html>

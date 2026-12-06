@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Chops-Full-Working-App-Simulator.html"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+1
+00:00:00,450 --> 00:00:06,906
+Agriculture feeds our nation, yet millions of smallholder farmers still make critical crop decisions alone.
+
+2
+00:00:07,256 --> 00:00:16,352
+Meet CHOPS, a Bangla AI-powered smart agriculture assistant built to put timely, trustworthy farming guidance right in every farmer's pocket.
+
+3
+00:00:17,752 --> 00:00:21,448
+Every season, farmers face the same urgent challenge.
+
+4
+00:00:21,798 --> 00:00:30,246
+When crops fall sick, reaching an agricultural expert takes days, and without proper guidance, identifying diseases early is hard.
+
+5
+00:00:30,596 --> 00:00:41,252
+Delayed action damages harvests. Out of fear of losing their yield, many farmers apply unnecessary or incorrect chemicals, raising costs and harming soil and health.
+
+6
+00:00:41,602 --> 00:00:47,578
+On top of that, unpredictable weather makes every spray and irrigation decision even riskier.
+
+7
+00:00:48,978 --> 00:00:54,930
+CHOPS is designed in direct alignment with three United Nations Sustainable Development Goal targets.
+
+8
+00:00:55,280 --> 00:01:06,512
+First, SDG 2, Target 2.4: supporting sustainable food production systems and resilient agricultural practices through AI disease checks and weather advice.
+
+9
+00:01:06,862 --> 00:01:16,006
+Second, SDG 12, Target 12.4: promoting sound chemical management by helping farmers avoid unnecessary pesticide use.
+
+10
+00:01:16,356 --> 00:01:27,948
+And third, SDG 13, Target 13.1: strengthening resilience to extreme weather. These are our aligned targets, with Target 2.4 as our strongest focus.
+
+11
+00:01:29,348 --> 00:01:38,972
+Here is how CHOPS works in practice. A farmer opens the simple Bangla interface and captures or uploads a photo of a diseased leaf or an entire plant.
+
+12
+00:01:39,322 --> 00:01:46,402
+Our AI workflow checks image clarity, analyzes the crop symptoms, and identifies the possible disease.
+
+13
+00:01:46,752 --> 00:01:54,888
+Instead of inventing chemical doses, CHOPS displays clear disease information, localized treatment steps, and Bangla voice guidance.
+
+14
+00:01:55,238 --> 00:02:02,462
+It also includes a 70 percent confidence safety gate that connects uncertain cases to a local agriculture officer.
+
+15
+00:02:02,812 --> 00:02:10,252
+Alongside scanning, our weather advisory helps farmers prepare for rain, storms, and blight-friendly conditions.
+
+16
+00:02:14,348 --> 00:02:21,716
+To keep CHOPS sustainable while remaining affordable for small-scale farmers, we propose four complementary revenue streams.
+
+17
+00:02:22,066 --> 00:02:30,898
+First, a Freemium model, keeping basic disease detection and weather alerts free for farmers while offering advanced features through a premium tier.
+
+18
+00:02:31,248 --> 00:02:37,752
+Second, B2B partnerships with agricultural organizations, NGOs, and cooperatives.
+
+19
+00:02:38,102 --> 00:02:43,598
+Third, institutional services for agricultural research and development programs.
+
+20
+00:02:43,948 --> 00:02:53,284
+And fourth, premium agricultural insights providing deeper crop health reports, ensuring smallholder farmers never face a paywall for essential protection.
+
+21
+00:02:54,684 --> 00:03:04,380
+By combining accessible Bangla design, voice guidance, and responsible AI guardrails, CHOPS turns every smartphone into a trusted farming companion.
+
+22
+00:03:04,730 --> 00:03:12,674
+With CHOPS, we are bringing smarter agriculture closer to every farmer. Because healthier crops today mean a more sustainable tomorrow.
+
+23
+00:03:13,024 --> 00:03:16,576
+CHOPS. Smarter Farming, Healthier Future.
+

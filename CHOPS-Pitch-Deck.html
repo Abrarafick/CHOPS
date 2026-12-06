@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHOPS — Lean Canvas & Pitch Deck (7 Slides)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#146C43;--gd:#0B3F26;--gl:#E8F3ED;--mint:#7CF0AE;
+  --r:#C81E2B;--y:#D98B07;--b:#1E5AA8;--ink:#102218;--mu:#44584D;
+  --bg:#E9EEEB;--surface:#FFFFFF;--line:#D6E0DA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Plus Jakarta Sans","Noto Sans Bengali",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px 16px 76px;-webkit-font-smoothing:antialiased;
+}
+.deck{width:min(1120px,100%);aspect-ratio:16/9;position:relative}
+.slide{
+  position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 18px 48px -24px rgba(11,63,38,.22);
+  padding:42px 48px;display:none;flex-direction:column;justify-content:space-between;overflow:hidden;
+}
+.slide.active{display:flex;animation:fadeIn .28s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* typography */
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--g);background:var(--gl);padding:5px 12px;border-radius:6px;width:fit-content;
+}
+h1{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+h2{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px}
+p,li{font-size:14.5px;line-height:1.58;color:var(--mu)}
+.bn{font-family:"Noto Sans Bengali","Plus Jakarta Sans",sans-serif}
+
+/* header / footer inside slide */
+.shdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.sftr{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mu);font-weight:600;
+}
+.brand-sm{display:flex;align-items:center;gap:8px;color:var(--gd);font-weight:800;font-size:14px}
+
+/* layouts */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;align-content:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;align-content:center}
+.card{
+  background:#FAFDFB;border:1px solid var(--line);border-radius:12px;padding:18px;
+}
+.card.accent-g{border-left:4px solid var(--g);background:#fff}
+.card.accent-r{border-left:4px solid var(--r);background:#fff}
+.card.accent-y{border-left:4px solid var(--y);background:#fff}
+.card.accent-b{border-left:4px solid var(--b);background:#fff}
+
+/* Slide 1 cover */
+.cover{
+  background:linear-gradient(135deg,#0D4C2F 0%,#146C43 65%,#1B8050 100%);
+  color:#fff;border:0;
+}
+.cover p,.cover .sftr{color:#D4EFE0;border-color:rgba(255,255,255,.18)}
+.cover h1{color:#fff;font-size:50px}
+.cover .kicker{background:rgba(255,255,255,.16);color:#fff}
+.cover-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center;flex:1}
+.hero-box{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:16px;padding:24px;backdrop-filter:blur(6px);
+}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.stat{background:rgba(255,255,255,.12);border-radius:10px;padding:12px}
+.stat b{display:block;font-size:22px;color:#fff}
+.stat span{font-size:12px;color:#D4EFE0}
+
+/* Lean Canvas 9-block grid */
+.lc{
+  display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr .85fr;
+  gap:8px;flex:1;
+}
+.lc-box{
+  background:#FAFDFB;border:1px solid var(--line);border-radius:9px;padding:10px 12px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.lc-box b{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--g)}
+.lc-box p,.lc-box li{font-size:12px;line-height:1.42;color:var(--ink)}
+.lc-box ul{padding-left:14px}
+.lc-prob{grid-column:1;grid-row:1/3}
+.lc-sol{grid-column:2;grid-row:1}
+.lc-met{grid-column:2;grid-row:2}
+.lc-uvp{grid-column:3;grid-row:1/3;background:var(--gl);border-color:#B8DEC8}
+.lc-unf{grid-column:4;grid-row:1}
+.lc-cha{grid-column:4;grid-row:2}
+.lc-seg{grid-column:5;grid-row:1/3}
+.lc-cost{grid-column:1/3;grid-row:3}
+.lc-rev{grid-column:3/6;grid-row:3}
+
+/* SDG Table & Cards */
+.sdg-wrap{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center}
+.sdg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sdg-card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.sdg-card.primary{border:2px solid var(--g);background:#F7FCF9}
+.badge{display:inline-block;padding:3px 9px;border-radius:5px;font-size:11.5px;font-weight:700;width:fit-content}
+.badge.g{background:var(--gl);color:var(--gd)}
+.badge.b{background:#E8F0FA;color:#18457D}
+.badge.y{background:#FDF3DC;color:#7A4E00}
+.sdg-card ul{padding-left:16px;margin:2px 0}
+.sdg-card li{font-size:12.5px;line-height:1.45;color:var(--ink)}
+.sdg-feat{font-size:12px;color:var(--g);font-weight:600;padding-top:6px;border-top:1px dashed var(--line)}
+.sdg-tbl{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sdg-tbl th,.sdg-tbl td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.sdg-tbl th{background:var(--gl);color:var(--gd);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.sdg-tbl tr:last-child td{border-bottom:0}
+.note-box{
+  padding:10px 14px;border-radius:10px;background:#FEF9EC;border:1px solid #E7C77A;
+  font-size:13px;color:#6E4900;font-weight:600;display:flex;align-items:center;gap:10px;
+}
+
+/* controls */
+.controls{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border:1px solid var(--line);border-radius:40px;
+  padding:7px 14px;box-shadow:0 8px 24px rgba(16,34,24,.12);z-index:50;
+}
+.controls button{
+  border:0;background:var(--gl);color:var(--gd);font-weight:700;font-size:13px;
+  padding:8px 14px;border-radius:20px;cursor:pointer;font-family:inherit;
+}
+.controls button:hover{background:var(--g);color:#fff}
+.controls button:disabled{opacity:.4;cursor:not-allowed}
+.controls span{font-size:13px;font-weight:700;color:var(--ink);min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+
+@media(max-width:900px){
+  .deck{aspect-ratio:auto;min-height:82vh}
+  .slide{position:relative;padding:24px 20px}
+  .cover-grid,.grid2,.grid3,.sdg-grid,.lc{grid-template-columns:1fr;grid-template-rows:auto}
+  .lc-prob,.lc-sol,.lc-met,.lc-uvp,.lc-unf,.lc-cha,.lc-seg,.lc-cost,.lc-rev{grid-column:auto;grid-row:auto}
+  h1,.cover h1{font-size:28px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .controls{display:none}
+  .deck{width:100%;aspect-ratio:auto}
+  .slide{display:flex!important;position:relative;page-break-after:always;box-shadow:none;height:100vh;border-radius:0}
+}
+</style>
+</head>
+<body>
+
+<main class="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide cover active">
+    <div class="shdr">
+      <span class="kicker">Pitch Deck · AgriTech for Smallholder Farmers</span>
+      <span class="pill" style="background:rgba(255,255,255,.18);color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700">Max 7 Slides</span>
+    </div>
+    <div class="cover-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+          <svg width="54" height="54" viewBox="0 0 60 60"><rect width="60" height="60" rx="16" fill="#fff"/><circle cx="30" cy="30" r="22" fill="#146C43"/><path d="M30 43C20 37 19 25 30 14c11 11 10 23 0 29z" fill="#7CF0AE"/><path d="M30 42V22M30 32l-6-5M30 28l6-5" fill="none" stroke="#0B3F26" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <h1>CHOPS</h1>
+        </div>
+        <h2 style="color:#E8FFF1;font-weight:600;margin-bottom:12px">One photo. Smarter farming decisions.</h2>
+        <p class="bn" style="font-size:19px;color:#fff;font-weight:600">একটি ছবি, সঠিক কৃষি সিদ্ধান্ত — কম শিক্ষিত কৃষকের সহজ সাথী</p>
+        <p style="margin-top:12px">Bangla-first, voice-assisted AI crop &amp; soil advisory app helping smallholder farmers detect crop diseases early, prepare for extreme weather, and avoid unnecessary chemical overuse.</p>
+      </div>
+      <div class="hero-box">
+        <b style="font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#7CF0AE">Pilot Focus · Bangladesh</b>
+        <div class="stat-row">
+          <div class="stat"><b>5 Crops</b><span>Rice, Potato, Tomato, Maize, Jute + Soil</span></div>
+          <div class="stat"><b>Bangla + Voice</b><span>Built for low-literacy farmers</span></div>
+          <div class="stat"><b>70% Gate</b><span>Safety threshold + Officer connect</span></div>
+          <div class="stat"><b>SDG 2.4</b><span>Primary UN SDG alignment</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sftr"><span>CHOPS · Shibganj, Bogura Pilot</span><span>Slide 1 / 7</span></div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM -->
+  <section class="slide">
+    <div class="shdr">
+      <div><span class="kicker">01 · The Problem</span><h2 style="margin-top:8px">Farmers guess without experts — costing crops, soil &amp; health</h2></div>
+    </div>
+    <div class="grid3">
+      <div class="card accent-r">
+        <h3>1. No Timely Expert Access</h3>
+        <p>Smallholder farmers cannot easily reach Upazila Agriculture Officers when crops show symptoms in the field. Delays of 3–5 days can ruin an entire plot.</p>
+      </div>
+      <div class="card accent-y">
+        <h3>2. Blind Chemical Overuse</h3>
+        <p>Without accurate diagnosis or weather warnings, farmers rely on guesswork or unverified advice—spraying excessive or wrong pesticides and wasting money.</p>
+      </div>
+      <div class="card accent-b">
+        <h3>3. Literacy &amp; Language Barrier</h3>
+        <p>Existing agri-tools use English, dense text, and complex charts—excluding poor and low-literacy farmers who need simple Bangla + voice guidance.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;background:#FBF7EC;border-color:#E7C77A">
+      <p style="color:#6E4900;font-weight:600">Core Insight: Judging only from a leaf isn't enough—farmers need whole-crop symptom checks (শস্য), soil visual checks (মাটি), and hyper-local weather warnings in plain Bangla.</p>
+    </div>
+    <div class="sftr"><span class="brand-sm">CHOPS</span><span>Slide 2 / 7</span></div>
+  </section>
+
+  <!-- SLIDE 3: SOLUTION -->
+  <section class="slide">
+    <div class="shdr">
+      <div><span class="kicker">02 · The Solution</span><h2 style="margin-top:8px">A Pocket Agronomist Built for Low-Literacy Farmers</h2></div>
+    </div>
+    <div class="grid2">
+      <div class="card accent-g">
+        <h3>1-Tap Crop &amp; Soil Camera (শস্য ও মাটি)</h3>
+        <p>Snap or upload a photo from the phone gallery. AI checks image clarity, identifies likely crop symptoms or surface soil dryness, and explains next steps in simple Bangla.</p>
+      </div>
+      <div class="card accent-b">
+        <h3>Mood-Reactive Weather Advisory</h3>
+        <p>7-day and hourly local forecast with actionable farm rules (e.g., <i>"Rain expected after 5 PM — do not spray pesticide today"</i>) to prevent chemical washout.</p>
+      </div>
+      <div class="card accent-y">
+        <h3>Voice-First Bangla Experience</h3>
+        <p>Every screen—Home, Weather, Alerts, Crop Result, Soil Result, and Chat—includes a prominent <b>"বাংলায় শুনুন"</b> audio readout and large, high-contrast <code>Noto Sans Bengali</code> typography.</p>
+      </div>
+      <div class="card accent-r">
+        <h3>Safety Guardrails &amp; Officer Escalation</h3>
+        <p>Never invents chemical doses. If confidence is below <b>70%</b>, CHOPS asks for a clearer photo or connects the farmer with 1 tap to the Upazila Agriculture Office or <b>16123</b> helpline.</p>
+      </div>
+    </div>
+    <div class="sftr"><span class="brand-sm">CHOPS</span><span>Slide 3 / 7</span></div>
+  </section>
+
+  <!-- SLIDE 4: LEAN CANVAS -->
+  <section class="slide">
+    <div class="shdr">
+      <div><span class="kicker">03 · Lean Canvas</span><h2 style="margin-top:4px;font-size:24px">CHOPS Business &amp; Product Model</h2></div>
+    </div>
+    <div class="lc">
+      <div class="lc-box lc-prob">
+        <b>Problem</b>
+        <ul>
+          <li>Slow access to farming experts</li>
+          <li>Excessive/wrong chemical &amp; pesticide use</li>
+          <li>Sudden weather losses (blight, flash floods)</li>
+          <li>English/text-heavy apps exclude poor farmers</li>
+        </ul>
+      </div>
+      <div class="lc-box lc-sol">
+        <b>Solution</b>
+        <ul>
+          <li>Bangla AI crop &amp; soil photo scanner</li>
+          <li>Actionable local weather alerts</li>
+          <li>Bangla voice guidance + 1-tap Officer connect</li>
+        </ul>
+      </div>
+      <div class="lc-box lc-met">
+        <b>Key Metrics</b>
+        <ul>
+          <li>Weekly active scans per farmer</li>
+          <li>% cases resolved without blind spraying</li>
+          <li>Officer escalation response time</li>
+        </ul>
+      </div>
+      <div class="lc-box lc-uvp">
+        <b>Unique Value Proposition</b>
+        <p style="font-weight:700;color:var(--gd);margin-top:4px">Zero-jargon Bangla voice &amp; camera advisor that prioritizes safe, verified guidance over blind chemical sales.</p>
+        <p class="bn" style="margin-top:6px;color:var(--g);font-weight:600">একটি ছবি, সঠিক কৃষি সিদ্ধান্ত</p>
+      </div>
+      <div class="lc-box lc-unf">
+        <b>Unfair Advantage</b>
+        <p>70% confidence safety gate + verified DAE/BARI/BRRI knowledge + SRDI soil-card integration.</p>
+      </div>
+      <div class="lc-box lc-cha">
+        <b>Channels</b>
+        <ul>
+          <li>Upazila Agriculture Offices &amp; NGOs</li>
+          <li>Local Krishi Bhandar dealers</li>
+          <li>Farmer peer-to-peer WhatsApp/SMS</li>
+        </ul>
+      </div>
+      <div class="lc-box lc-seg">
+        <b>Customer Segments</b>
+        <ul>
+          <li><b>Primary:</b> Poor &amp; low-literacy smallholder farmers in Bangladesh</li>
+          <li><b>Secondary:</b> Upazila Agriculture Officers &amp; Agri-NGOs</li>
+        </ul>
+      </div>
+      <div class="lc-box lc-cost">
+        <b>Cost Structure</b>
+        <p>Vision AI inference &amp; cloud hosting · Weather API · Bangla TTS/STT · Local agronomy verification &amp; field onboarding.</p>
+      </div>
+      <div class="lc-box lc-rev">
+        <b>Revenue Streams</b>
+        <p><b>Free for farmers</b> (core scan + alerts) · B2G / NGO SaaS dashboards for regional outbreak monitoring · Verified input-dealer &amp; soil-lab referrals.</p>
+      </div>
+    </div>
+    <div class="sftr"><span class="brand-sm">CHOPS</span><span>Slide 4 / 7</span></div>
+  </section>
+
+  <!-- SLIDE 5: EXACT SDG TARGETS -->
+  <section class="slide">
+    <div class="shdr">
+      <div><span class="kicker">04 · UN SDG Alignment</span><h2 style="margin-top:6px;font-size:25px">Exact SDG Targets Aligned with CHOPS</h2></div>
+    </div>
+    <div class="sdg-wrap">
+      <div class="sdg-grid">
+        <div class="sdg-card primary">
+          <span class="badge g">SDG 2 · Zero Hunger — Target 2.4 (Direct Alignment)</span>
+          <ul>
+            <li>Sustainable food production systems &amp; resilient agricultural practices.</li>
+            <li>Increase agricultural productivity.</li>
+            <li>Adaptation to extreme weather &amp; climate change.</li>
+          </ul>
+          <div class="sdg-feat">CHOPS Feature: AI crop disease detection &amp; weather advisory.</div>
+        </div>
+        <div class="sdg-card">
+          <span class="badge y">SDG 12 · Responsible Consumption — Target 12.4 (Supporting)</span>
+          <ul>
+            <li>Environmentally sound management of chemicals.</li>
+            <li>Reduce harmful chemical releases into air, water &amp; soil.</li>
+            <li>Minimize adverse environmental &amp; health impacts.</li>
+          </ul>
+          <div class="sdg-feat">CHOPS Feature: Localized treatment guidance to help avoid unnecessary pesticide use (actual reduction needs impact evidence).</div>
+        </div>
+        <div class="sdg-card">
+          <span class="badge b">SDG 13 · Climate Action — Target 13.1 (Supporting)</span>
+          <ul>
+            <li>Strengthen resilience to climate-related hazards.</li>
+            <li>Improve adaptive capacity.</li>
+            <li>Help farmers prepare for extreme weather conditions.</li>
+          </ul>
+          <div class="sdg-feat">CHOPS Feature: Hyper-local weather advisory for climate-resilient farming.</div>
+        </div>
+      </div>
+
+      <table class="sdg-tbl">
+        <thead><tr><th>SDG</th><th>Exact Target</th><th>Contribution</th></tr></thead>
+        <tbody>
+          <tr><td><b>SDG 2</b></td><td><b>Target 2.4</b></td><td>Sustainable agriculture (Direct &amp; Strongest Alignment)</td></tr>
+          <tr><td><b>SDG 12</b></td><td><b>Target 12.4</b></td><td>Responsible chemical use</td></tr>
+          <tr><td><b>SDG 13</b></td><td><b>Target 13.1</b></td><td>Climate resilience</td></tr>
+        </tbody>
+      </table>
+
+      <div class="note-box bn">
+        <span>Important: এগুলো CHOPS-এর সঙ্গে aligned targets — UN-এর পুরো target অর্জন করেছে এমন দাবি নয়। সবচেয়ে শক্তিশালী alignment হলো Target 2.4।</span>
+      </div>
+    </div>
+    <div class="sftr"><span class="brand-sm">CHOPS · Source: UN DESA</span><span>Slide 5 / 7</span></div>
+  </section>
+
+  <!-- SLIDE 6: SAFETY, TRUST & TECH -->
+  <section class="slide">
+    <div class="shdr">
+      <div><span class="kicker">05 · Trust &amp; Architecture</span><h2 style="margin-top:8px">Safety-First AI &amp; Lightweight Tech Stack</h2></div>
+    </div>
+    <div class="grid2">
+      <div class="card accent-g">
+        <h3>Built-In Agronomy Guardrails</h3>
+        <ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;margin-top:6px">
+          <li><b>70% Confidence Threshold:</b> Uncertain scans trigger retake or Officer review instead of guessing.</li>
+          <li><b>Zero Invented Doses:</b> Never fabricates chemical names or mixes; follows verified DAE / BARI / BRRI sources.</li>
+          <li><b>Weather &amp; Soil Integrity:</b> Clear limits on photo-only soil checks; SRDI soil-card input supported.</li>
+        </ul>
+      </div>
+      <div class="card accent-b">
+        <h3>Low-Data, Farmer-Ready Stack</h3>
+        <ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;margin-top:6px">
+          <li><b>Frontend:</b> Lightweight mobile web / PWA with directional UX, Bangla voice (`speechSynthesis` / TTS), and gallery upload.</li>
+          <li><b>AI Routing:</b> Image quality check → Crop/Soil router → Disease + local weather context fusion.</li>
+          <li><b>Human-in-the-Loop:</b> Consent-based case sharing to Upazila Agriculture Office &amp; 16123 call center.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sftr"><span class="brand-sm">CHOPS</span><span>Slide 6 / 7</span></div>
+  </section>
+
+  <!-- SLIDE 7: ROADMAP & IMPACT -->
+  <section class="slide">
+    <div class="shdr">
+      <div><span class="kicker">06 · Roadmap &amp; Impact</span><h2 style="margin-top:8px">From Shibganj Pilot to Nationwide Impact</h2></div>
+    </div>
+    <div class="grid3">
+      <div class="card accent-g">
+        <span class="badge g">Phase 1 · Now</span>
+        <h3 style="margin-top:8px">Working Prototype &amp; Pilot</h3>
+        <p>Full Bangla mobile simulator validated for low-literacy UX. Pilot focus on 5 crops + soil in Shibganj, Bogura.</p>
+      </div>
+      <div class="card accent-b">
+        <span class="badge b">Phase 2 · 3–6 Months</span>
+        <h3 style="margin-top:8px">Field Validation &amp; DAE Sync</h3>
+        <p>Partner with local agriculture officers to collect field-verified images and measure reduction in unnecessary chemical sprays.</p>
+      </div>
+      <div class="card accent-y">
+        <span class="badge y">Phase 3 · 6–12 Months</span>
+        <h3 style="margin-top:8px">Regional Scale</h3>
+        <p>Expand crop coverage, integrate real-time BMD weather feeds &amp; regional dialect voice support across Bangladesh.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;background:var(--gd);color:#fff;border:0;display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <div>
+        <h3 style="color:#fff;margin-bottom:2px">Ready to Test Live</h3>
+        <p class="bn" style="color:#D4EFE0">কৃষকের হাতে সহজ বাংলায় সঠিক কৃষি সিদ্ধান্ত পৌঁছে দেওয়াই CHOPS-এর লক্ষ্য।</p>
+      </div>
+      <a href="Chops-Full-Working-App-Simulator.html" style="background:#fff;color:var(--gd);text-decoration:none;font-weight:700;font-size:14px;padding:12px 18px;border-radius:10px;white-space:nowrap">Open App Simulator →</a>
+    </div>
+    <div class="sftr"><span class="brand-sm">CHOPS · Thank You</span><span>Slide 7 / 7</span></div>
+  </section>
+
+</main>
+
+<div class="controls">
+  <button id="prevBtn" onclick="step(-1)">← Prev</button>
+  <span id="counter">1 / 7</span>
+  <button id="nextBtn" onclick="step(1)">Next →</button>
+  <button onclick="window.print()" style="background:#fff;border:1px solid var(--line)">PDF / Print</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let idx=0;
+function show(i){
+  idx=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===idx));
+  document.getElementById('counter').textContent=`${idx+1} / ${slides.length}`;
+  document.getElementById('prevBtn').disabled=idx===0;
+  document.getElementById('nextBtn').disabled=idx===slides.length-1;
+}
+function step(d){show(idx+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')step(1);
+  if(e.key==='ArrowLeft')step(-1);
+});
+show(0);
+</script>
+</body>
+</html>
