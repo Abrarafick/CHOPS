@@ -134,4 +134,4 @@ Copyright (c) 2026 Saharia Hassan Safin
 
 ---
 
-<p align="center">Made with ❤️ for Bangladeshi farmers</p>
+<p align="center">Made by Alpha Nexus for Bangladeshi farmers</p>
